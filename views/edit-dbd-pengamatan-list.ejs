@@ -1,0 +1,63 @@
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+    <h1>Pilih Data Pengamatan DBD untuk Diedit</h1>
+
+    <!-- FILTER BOX -->
+    <div class="filter-box">
+        <form action="/edit/dbd-pengamatan" method="GET" class="filter-form">
+
+            <div class="filter-item">
+                <label for="start">Dari bulan:</label>
+                <input type="month" id="start" name="start" value="<%= start || '' %>">
+            </div>
+
+            <div class="filter-item">
+                <label for="end">Sampai bulan:</label>
+                <input type="month" id="end" name="end" value="<%= end || '' %>">
+            </div>
+
+            <button type="submit" class="btn-submit-filter">Filter</button>
+            <a href="/edit/dbd-pengamatan" class="btn-reset-filter">Reset</a>
+        </form>
+    </div>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Bulan</th>
+                <th>Wilker</th>
+                <th>Area</th>
+                <th>Lokasi</th>
+                <th>Rumah Diperiksa</th>
+                <th>Rumah Positif</th>
+                <th>Kontainer Diperiksa</th>
+                <th>Kontainer Positif</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% data.forEach(row => { %>
+                <tr>
+                    <td><%= row.BULAN %></td>
+                    <td><%= row.WILKER %></td>
+                    <td><%= row.AREA %></td>
+                    <td><%= row.LOKASI %></td>
+                    <td><%= row.RUMAH_DIPERIKSA %></td>
+                    <td><%= row.RUMAH_POSITIF %></td>
+                    <td><%= row.KONTAINER_DIPERIKSA %></td>
+                    <td><%= row.KONTAINER_POSITIF %></td>
+
+                    <td>
+                        <a href="/edit/dbd-pengamatan/<%= row.id %>" class="btn-edit">Edit</a>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+
+</main>
+
+<%- include('partials/footer') %>

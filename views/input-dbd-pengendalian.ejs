@@ -1,0 +1,130 @@
+<!-- views/input-dbd-pengendalian.ejs -->
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+    <header class="main-header">
+        <h1>Input Pengendalian DBD (Fogging)</h1>
+        <a href="/input" class="btn-back">← Kembali</a>
+    </header>
+
+    <div class="form-container">
+        <form action="/input/dbd-pengendalian" method="POST" id="formFogging">
+            
+            <!-- Tanggal -->
+            <div class="form-group">
+                <label for="TANGGAL">Tanggal Pelaksanaan <span style="color:red">*</span></label>
+                <input type="date" id="TANGGAL" name="TANGGAL" required>
+            </div>
+
+            <!-- Wilker (Dropdown Tetap) -->
+            <div class="form-group">
+                <label for="WILKER">Wilayah Kerja <span style="color:red">*</span></label>
+                <select id="WILKER" name="WILKER" required>
+                    <option value="">-- Pilih Wilker --</option>
+                    <option value="JUANDA">JUANDA</option>
+                    <option value="PERAK">PERAK</option>
+                    <option value="GRESIK">GRESIK</option>
+                    <option value="KALIANGET">KALIANGET</option>
+                    <option value="DHOHO">DHOHO</option>
+                </select>
+            </div>
+
+            <!-- Area -->
+            <div class="form-group">
+                <label for="AREA">Area <span style="color:red">*</span></label>
+                <select id="AREA" name="AREA" required>
+                    <option value="PERIMETER">PERIMETER</option>
+                    <option value="BUFFER">BUFFER</option>
+                </select>
+            </div>
+
+            <!-- Lokasi -->
+            <div class="form-group">
+                <label for="LOKASI">Lokasi Spesifik <span style="color:red">*</span></label>
+                <input type="text" id="LOKASI" name="LOKASI" placeholder="Contoh: Area Kargo & Perkantoran" required>
+            </div>
+
+            <!-- Luas (Desimal - Max 1 digit) -->
+            <div class="form-group">
+                <label for="LUAS_M2">Luas Area (m²) <span style="color:red">*</span></label>
+                <input type="number" id="LUAS_M2" name="LUAS_M2" 
+                       min="0" step="0.1" placeholder="Contoh: 500.5" required
+                       onblur="formatOneDecimal(this)">
+            </div>
+
+            <!-- Jumlah Rumah (Integer) -->
+            <div class="form-group">
+                <label for="JUMLAH_RUMAH">Jumlah Rumah / Bangunan <span style="color:red">*</span></label>
+                <input type="number" id="JUMLAH_RUMAH" name="JUMLAH_RUMAH" 
+                       min="0" step="1" placeholder="0" required
+                       onkeypress="return event.charCode >= 48 && event.charCode <= 57">
+            </div>
+
+            <!-- Merk Dagang -->
+            <div class="form-group">
+                <label for="MERK_DAGANG">Merk Dagang Insektisida <span style="color:red">*</span></label>
+                <input type="text" id="MERK_DAGANG" name="MERK_DAGANG" placeholder="Contoh: Cynoff 50 EC" required>
+            </div>
+
+            <!-- Jumlah Liter (Desimal - Max 1 digit) -->
+            <div class="form-group">
+                <label for="JUMLAH_L">Jumlah Insektisida (Liter) <span style="color:red">*</span></label>
+                <input type="number" id="JUMLAH_L" name="JUMLAH_L" 
+                       min="0" step="0.1" placeholder="Contoh: 1.5" required
+                       onblur="formatOneDecimal(this)">
+            </div>
+
+            <!-- Campuran Solar (Integer) -->
+            <div class="form-group">
+                <label for="CAMPURAN_SOLAR">Campuran Solar (Liter) <span style="color:red">*</span></label>
+                <input type="number" id="CAMPURAN_SOLAR" name="CAMPURAN_SOLAR" 
+                       min="0" step="1" placeholder="Contoh: 10" required
+                       onkeypress="return event.charCode >= 48 && event.charCode <= 57">
+            </div>
+
+            <!-- Checkbox Validasi -->
+            <div class="form-group checkbox-group" style="margin-top: 20px; display: flex; align-items: center; gap: 10px;">
+                <input type="checkbox" id="checkValid" style="width: 20px; height: 20px; cursor: pointer;">
+                <label for="checkValid" style="cursor: pointer; font-weight: bold;">
+                    Data yang saya input sudah valid dan benar.
+                </label>
+            </div>
+
+            <!-- Tombol Submit -->
+            <button type="submit" id="btnSimpan" class="btn-submit" disabled style="opacity: 0.5; cursor: not-allowed;">
+                Simpan Data
+            </button>
+        </form>
+    </div>
+</main>
+
+<!-- SCRIPT VALIDASI & FORMATTING -->
+<script>
+    const checkBox = document.getElementById('checkValid');
+    const btnSimpan = document.getElementById('btnSimpan');
+
+    // 1. Enable/Disable Tombol Simpan
+    checkBox.addEventListener('change', function() {
+        if (this.checked) {
+            btnSimpan.disabled = false;
+            btnSimpan.style.opacity = '1';
+            btnSimpan.style.cursor = 'pointer';
+        } else {
+            btnSimpan.disabled = true;
+            btnSimpan.style.opacity = '0.5';
+            btnSimpan.style.cursor = 'not-allowed';
+        }
+    });
+
+    // 2. Format 1 Angka Belakang Koma
+    function formatOneDecimal(input) {
+        if (input.value !== '') {
+            let val = parseFloat(input.value);
+            if (val < 0) val = 0; 
+            input.value = Math.round(val * 10) / 10;
+        }
+    }
+</script>
+
+<%- include('partials/footer') %>

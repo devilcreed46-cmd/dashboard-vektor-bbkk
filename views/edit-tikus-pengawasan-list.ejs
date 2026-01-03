@@ -1,0 +1,60 @@
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+    <h1>Pilih Data Pengawasan Tikus untuk Diedit</h1>
+
+    <!-- FILTER BOX -->
+    <div class="filter-box">
+        <form action="/edit/tikus-pengawasan" method="GET" class="filter-form">
+
+            <div class="filter-item">
+                <label for="start">Dari tanggal:</label>
+                <input type="date" id="start" name="start" value="<%= start || '' %>">
+            </div>
+
+            <div class="filter-item">
+                <label for="end">Sampai tanggal:</label>
+                <input type="date" id="end" name="end" value="<%= end || '' %>">
+            </div>
+
+            <button type="submit" class="btn-submit-filter">Filter</button>
+            <a href="/edit/tikus-pengawasan" class="btn-reset-filter">Reset</a>
+        </form>
+    </div>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Tanggal</th>
+                <th>Wilker</th>
+                <th>Lokasi Trap</th>
+                <th>Trap Dipasang</th>
+                <th>Trap Berisi Tikus</th>
+                <th>Jenis Tikus</th>
+                <th>Jumlah Tikus</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% data.forEach(row => { %>
+                <tr>
+                    <td><%= row.tanggal %></td>
+                    <td><%= row.wilker %></td>
+                    <td><%= row.lokasi_pemasangan_trap %></td>
+                    <td><%= row.jumlah_pemasangan_trap %></td>
+                    <td><%= row.jumlah_trap_terdapat_tikus %></td>
+                    <td><%= row.jenis_tikus %></td>
+                    <td><%= row.jumlah_tikus %></td>
+
+                    <td>
+                        <a href="/edit/tikus-pengawasan/<%= row.id %>" class="btn-edit">Edit</a>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</main>
+
+<%- include('partials/footer') %>

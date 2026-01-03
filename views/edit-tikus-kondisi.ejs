@@ -1,0 +1,88 @@
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+    <header class="main-header">
+        <h1>Edit Data Kondisi Lingkungan Tikus</h1>
+        <a href="/edit/tikus-kondisi" class="btn-back">← Kembali</a>
+    </header>
+
+    <div class="form-container">
+        <form action="/edit/tikus-kondisi/update" method="POST">
+
+            <input type="hidden" name="id" value="<%= data.id %>">
+
+            <!-- Tanggal -->
+            <div class="form-group">
+                <label>Tanggal</label>
+                <input type="date" name="tanggal" value="<%= data.tanggal %>" required>
+            </div>
+
+            <!-- Wilker -->
+            <div class="form-group">
+                <label>Wilayah Kerja (Wilker)</label>
+                <input type="text" name="wilker" value="<%= data.wilker %>" required>
+            </div>
+
+            <!-- Lokasi -->
+            <div class="form-group">
+                <label>Lokasi</label>
+                <input type="text" name="lokasi" value="<%= data.lokasi %>" required>
+            </div>
+
+            <!-- Kotoran -->
+            <div class="form-group">
+                <label>Kotoran</label>
+                <input type="text" name="kotoran" value="<%= data.kotoran %>">
+            </div>
+
+            <!-- Bau Air Seni -->
+            <div class="form-group">
+                <label>Bau Air Seni</label>
+                <input type="text" name="bau_air_seni" value="<%= data.bau_air_seni %>">
+            </div>
+
+            <!-- Bekas Gigitan -->
+            <div class="form-group">
+                <label>Bekas Gigitan</label>
+                <input type="text" name="bekas_gigitan" value="<%= data.bekas_gigitan %>">
+            </div>
+
+            <!-- Genangan Air -->
+            <div class="form-group">
+                <label>Genangan Air</label>
+                <input type="text" name="genangan_air" value="<%= data.genangan_air %>">
+            </div>
+
+            <!-- Keberadaan Sampah -->
+            <div class="form-group">
+                <label>Keberadaan Sampah</label>
+                <input type="text" name="keberadaan_sampah" value="<%= data.keberadaan_sampah %>">
+            </div>
+
+            <!-- Kondisi TPS -->
+            <div class="form-group">
+                <label>Kondisi TPS</label>
+                <input type="text" name="kondisi_tps" value="<%= data.kondisi_tps %>">
+            </div>
+
+            <!-- Kondisi Selokan -->
+            <div class="form-group">
+                <label>Kondisi Selokan</label>
+                <input type="text" name="kondisi_selokan" value="<%= data.kondisi_selokan %>">
+            </div>
+
+            <!-- Riwayat Banjir -->
+            <div class="form-group">
+                <label>Riwayat Banjir</label>
+                <input type="text" name="riwayat_banjir" value="<%= data.riwayat_banjir %>">
+            </div>
+
+            <!-- Tombol Submit -->
+            <button type="submit" class="btn-submit">Simpan Perubahan</button>
+
+        </form>
+    </div>
+</main>
+
+<%- include('partials/footer') %>

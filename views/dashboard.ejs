@@ -1,0 +1,337 @@
+<!-- views/dashboard.ejs (VERSI LENGKAP FINAL TANPA PERINGKASAN) -->
+
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<main class="main-content">
+   <!-- KODE BARU -->
+<header class="main-header">
+    <h1>DASHBOARD VEKTOR BALAI BESAR KEKARANTINAAN SURABAYA</h1>
+    <div class="header-brand">
+        <img src="/asset/Kemenkes.png" alt="Logo Kemenkes">
+    </div>
+</header>
+
+    <nav class="vektor-tabs">
+        <button class="tab-btn active" data-vektor="tikus">TIKUS</button>
+        <button class="tab-btn" data-vektor="lalat">LALAT</button>
+        <button class="tab-btn" data-vektor="kecoa">KECOA</button>
+        <button class="tab-btn" data-vektor="malaria">MALARIA</button>
+        <button class="tab-btn" data-vektor="dbd">DBD</button>
+    </nav>
+
+    <section class="filters">
+        <div class="filter-item">
+            <label for="filter-wilker">FILTER WILKER</label>
+            <select id="filter-wilker">
+                <% if (wilkers && wilkers.length > 0) { %>
+                    <% wilkers.forEach(w => { %>
+                        <option value="<%= w.WILKER %>"><%= w.WILKER %></option>
+                    <% }) %>
+                <% } %>
+            </select>
+        </div>
+        <div class="filter-item">
+            <label for="filter-bulan">FILTER BULAN</label>
+            <input type="month" id="filter-bulan" value="2025-09">
+        </div>
+        <button id="download-data" class="btn-download">DOWNLOAD DATA</button>
+    </section>
+
+    <div id="grid-container">
+
+        <!-- ================= GRID TIKUS ================= -->
+    <section class="data-grid" id="dashboard-grid-tikus" style="display: grid;">
+
+        <!-- Ringkasan Tikus -->
+        <div class="card"><h4>Trap Dipasang</h4><h3 id="tikus-total-trap-dipasang">0</h3></div>
+        <div class="card"><h4>Trap Berisi Tikus</h4><h3 id="tikus-total-trap-positif">0</h3></div>
+        <div class="card"><h4>Jumlah Tikus Tertangkap</h4><h3 id="tikus-total-tikus">0</h3></div>
+        <div class="card"><h4>Spesies Mayoritas</h4><p id="tikus-spesies-mayoritas">-</p></div>
+
+        <!-- Success Trap -->
+        <div class="card">
+            <h4>Success Trap (%)</h4>
+            <h3 id="tikus-success-trap">0%</h3>
+        </div>
+
+        <!-- ===========================
+            INDEX PINJAL UMUM (FULL)
+        ============================ -->
+        <div class="card card-full-width" id="tikus-card-index-umum">
+            <h4>Index Pinjal Umum</h4>
+            <p style="font-size: 1.5rem; font-weight: 700;" id="tikus-index-umum">0.00</p>
+            <p style="font-size: 1.2rem; font-weight: 600;" id="tikus-status-umum">-</p>
+        </div>
+
+        <!-- ===========================
+            INDEX PINJAL KHUSUS (FULL)
+        ============================ -->
+        <div class="card card-full-width" id="tikus-card-index-khusus">
+            <h4>Index Pinjal Khusus</h4>
+            <p style="font-size: 1.5rem; font-weight: 700;" id="tikus-index-khusus">0.00</p>
+            <p style="font-size: 1.2rem; font-weight: 600;" id="tikus-status-khusus">-</p>
+        </div>
+
+        <!-- Kondisi Lingkungan -->
+        <div class="card"><h4>Kotoran</h4><p id="tikus-kotoran">-</p></div>
+        <div class="card"><h4>Bau Air Seni</h4><p id="tikus-bau_air_seni">-</p></div>
+        <div class="card"><h4>Bekas Gigitan</h4><p id="tikus-bekas_gigitan">-</p></div>
+        <div class="card"><h4>Genangan Air</h4><p id="tikus-genangan_air">-</p></div>
+        <div class="card"><h4>Keberadaan Sampah</h4><p id="tikus-keberadaan_sampah">-</p></div>
+        <div class="card"><h4>Kondisi TPS</h4><p id="tikus-kondisi_tps">-</p></div>
+        <div class="card"><h4>Kondisi Selokan</h4><p id="tikus-kondisi_selokan">-</p></div>
+        <div class="card"><h4>Riwayat Banjir</h4><p id="tikus-riwayat_banjir">-</p></div>
+
+        <!-- Tabel detail -->
+        <div class="card card-full-width">
+            <h4>Data Pengawasan Terperinci</h4>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Lokasi</th>
+                            <th>Jml Trap</th>
+                            <th>Trap Berisi Tikus</th>
+                            <th>Jenis Tikus</th>
+                            <th>Jml Tikus</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tikus-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </section>
+        <!-- ================= GRID LALAT ================= -->
+        <section class="data-grid" id="dashboard-grid-lalat" style="display: none;">
+            
+            <div class="card"><h4>Total Survei Dilakukan</h4><h3 id="lalat-total-survei">0</h3></div>
+            <div class="card"><h4>Rata-rata Kepadatan (ekor)</h4><h3 id="lalat-avg-kepadatan">0.00</h3></div>
+            <div class="card"><h4>Rata-rata Suhu (°C)</h4><h3 id="lalat-avg-suhu">0.0</h3></div>
+            <div class="card"><h4>Rata-rata Kelembapan (%)</h4><h3 id="lalat-avg-kelembapan">0.0</h3></div>
+            <div class="card"><h4>Rata-rata Kecepatan Angin (m/s)</h4><h3 id="lalat-avg-kecepatan-angin">0.00</h3></div>
+            
+            <div class="card card-full-width">
+                <h4>Lokasi Survei</h4>
+                <p id="lalat-semua-lokasi" style="text-align: left; font-size: 1rem; font-weight: normal;">-</p>
+            </div>
+
+            <div class="card card-full-width">
+                <h4>Saran Pengambilan Keputusan</h4>
+                <p id="lalat-saran" style="text-align: left; font-size: 1.2rem; font-weight: 600;">-</p>
+            </div>
+
+            <div class="card card-full-width">
+                <h4>Data Survei Terperinci</h4>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Lokasi</th>
+                                <th>Kepadatan (ekor)</th>
+                                <th>Suhu (°C)</th>
+                                <th>Kelembapan (%)</th>
+                                <th>Kecepatan Angin (m/s)</th>
+                                <th>Pencahayaan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lalat-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <!-- ======================== KECOA ======================== -->
+        <section class="data-grid" id="dashboard-grid-kecoa">
+
+            <div class="card">
+                <h4>Total Trap Terpasang</h4>
+                <h3 id="kecoa-trap-dipasang">0</h3>
+            </div>
+
+            <div class="card">
+                <h4>Total Kecoa Tertangkap</h4>
+                <h3 id="kecoa-tertangkap">0</h3>
+            </div>
+
+            <div class="card">
+                <h4>Spesies Dominan</h4>
+                <h3 id="kecoa-dominan">-</h3>
+            </div>
+
+            <div class="card card-full-width">
+                <h4>Proporsi Spesies</h4>
+                <canvas id="chartKecoa"></canvas>
+            </div>
+
+            <div class="card card-full-width">
+                <h4>Lokasi Pengamatan</h4>
+                <p id="kecoa-lokasi">-</p>
+            </div>
+
+            <div class="card card-full-width">
+                <h4>Data Detail Survei Kecoa</h4>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Lokasi</th>
+                                <th>Jml Perangkap</th>
+                                <th>Jml Tertangkap</th>
+                                <th>P. Americana</th>
+                                <th>B. Germanica</th>
+                                <th>Lainnya</th>
+                            </tr>
+                        </thead>
+                        <tbody id="kecoa-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+        
+        <!-- ================= GRID MALARIA ================= -->
+        <section class="data-grid" id="dashboard-grid-malaria" style="display: none;">
+            
+            <div class="card">
+                <h4>Lokasi Survey</h4>
+                <p id="malaria-lokasi" style="font-size: 1rem; white-space: normal;">-</p>
+            </div>
+            <div class="card">
+                <h4>Total Umpan Orang</h4>
+                <h3 id="malaria-total-umpan">0</h3>
+            </div>
+            <div class="card">
+                <h4>Anopheles Mengigit (UOD+UOL)</h4>
+                <h3 id="malaria-total-biting">0</h3>
+            </div>
+            <div class="card">
+                <h4>Anopheles Resting (DD+KD)</h4>
+                <h3 id="malaria-total-resting">0</h3>
+            </div>
+            <div class="card">
+                <h4>Spesies Mayoritas</h4>
+                <p id="malaria-mayoritas" style="font-size: 1.2rem; font-weight: 600;">-</p>
+            </div>
+
+            <div class="card card-full-width">
+                <h4>1. Tren Temuan Nyamuk (UOD, UOL, DD, KD)</h4>
+                <div class="chart-container" style="height: 350px;">
+                    <canvas id="malaria-chart-combined"></canvas>
+                </div>
+            </div>
+
+            <div class="card card-full-width">
+                <h4>2. Tren Faktor Lingkungan (Suhu, Lembap, Angin)</h4>
+                <div class="chart-container" style="height: 350px;">
+                    <canvas id="malaria-chart-env"></canvas>
+                </div>
+            </div>
+
+            <div class="card card-full-width">
+                <h4>3. Tabel Data Terperinci</h4>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Waktu (Tgl & Jam)</th>
+                                <th>Lokasi</th>
+                                <th>Tipe</th>
+                                <th>UOD/UOL</th>
+                                <th>DD/KD</th>
+                                <th>Umpan Org</th>
+                                <th>Lingkungan (S/L/A)</th>
+                                <th>Anopheles (Rinci MBR/MHD)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="malaria-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <!-- ================= GRID DBD ================= -->
+       <section class="data-grid" id="dashboard-grid-dbd" style="display: none;">
+            <div class="card card-title"><h4>AREA PERIMETER</h4></div>
+            <div class="card"><h4>Rumah Diperiksa</h4><h3 id="dbd-perimeter-rumah-diperiksa">0</h3></div>
+            <div class="card"><h4>Rumah Positif</h4><h3 id="dbd-perimeter-rumah-positif">0</h3></div>
+            <div class="card"><h4>Kontainer Diperiksa</h4><h3 id="dbd-perimeter-kontainer-diperiksa">0</h3></div> <div class="card"><h4>Kontainer Positif</h4><h3 id="dbd-perimeter-kontainer-positif">0</h3></div>
+            <div class="card"><h4>House Index (HI)</h4><h3 id="dbd-perimeter-hi">0%</h3></div>
+            <div class="card"><h4>Container Index (CI)</h4><h3 id="dbd-perimeter-ci">0%</h3></div>
+            <div class="card"><h4>Breteau Index (BI)</h4><h3 id="dbd-perimeter-bi">0</h3></div>
+            <div class="card"><h4>Angka Bebas Jentik</h4><h3 id="dbd-perimeter-abj">0%</h3></div>
+                        <div class="card" id="dbd-perimeter-status-df"> 
+                <h4>Density Figure (DF)</h4>
+                <h3 id="dbd-perimeter-df-value">0</h3> 
+            </div>
+            <div class="card risk-status" id="dbd-perimeter-status-category"> 
+                <h4>Kategori Kepadatan</h4>
+                <p id="dbd-perimeter-category-text">-</p>
+            </div>  
+            
+            <div class="card card-title"><h4>AREA BUFFER</h4></div>
+            <div class="card"><h4>Rumah Diperiksa</h4><h3 id="dbd-buffer-rumah-diperiksa">0</h3></div>
+            <div class="card"><h4>Rumah Positif</h4><h3 id="dbd-buffer-rumah-positif">0</h3></div>
+            <div class="card"><h4>Kontainer Diperiksa</h4><h3 id="dbd-buffer-kontainer-diperiksa">0</h3></div> <div class="card"><h4>Kontainer Positif</h4><h3 id="dbd-buffer-kontainer-positif">0</h3></div>
+            <div class="card"><h4>House Index (HI)</h4><h3 id="dbd-buffer-hi">0%</h3></div>
+            <div class="card"><h4>Container Index (CI)</h4><h3 id="dbd-buffer-ci">0%</h3></div>
+            <div class="card"><h4>Breteau Index (BI)</h4><h3 id="dbd-buffer-bi">0</h3></div>
+            <div class="card"><h4>Angka Bebas Jentik</h4><h3 id="dbd-buffer-abj">0%</h3></div>
+            <div class="card" id="dbd-buffer-status-df"> 
+                <h4>Density Figure (DF)</h4>
+                <h3 id="dbd-buffer-df-value">0</h3> 
+            </div>
+            <div class="card risk-status" id="dbd-buffer-status-category"> 
+                <h4>Kategori Kepadatan</h4>
+                <p id="dbd-buffer-category-text">-</p>
+            </div>       
+        <div class="card-title card-full-width"><h4>RINGKASAN KESELURUHAN</h4></div>
+            <div class="card card-full-width"><h4>Lokasi Survei</h4><p id="dbd-semua-lokasi">-</p></div>
+        
+            <!-- Perbandingan Rumah Positif -->
+        <div class="card card-double-width">
+            <h4>Perbandingan Rumah Positif (Total)</h4>
+            <div class="chart-container"><canvas id="dbd-chart-rumah"></canvas></div>
+        </div>
+
+        <!-- PEMETAAN LOKASI SURVEY (POSISI BARU) -->
+        <div class="card card-double-width">
+            <h4>Pemetaan Lokasi Survey Larva</h4>
+            <div id="map-larva" style="height: 350px; width: 100%; border-radius: 8px;"></div>
+        </div>
+
+        <!-- ABJ Total -->
+        <div class="card card-full-width">
+            <h4>Angka Bebas Jentik (ABJ) Total</h4>
+            <h3 id="dbd-abj-total">0%</h3>
+        </div>
+
+
+            <div class="card card-full-width">
+                <h4>Data Pengamatan Terperinci</h4>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead><tr><th>Area</th><th>Lokasi</th><th>Rumah Diperiksa</th><th>Rumah Positif</th><th>Kontainer Diperiksa</th><th>Kontainer Positif</th></tr></thead>
+                        <tbody id="dbd-table-detail"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card card-full-width">
+                <h4>Data Pengendalian (Fogging)</h4>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead><tr><th>Area</th><th>Tanggal</th><th>Lokasi</th><th>Luas (m2)</th><th>Merk Dagang</th></tr></thead>
+                        <tbody id="dbd-table-pengendalian"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<%- include('partials/footer') %>

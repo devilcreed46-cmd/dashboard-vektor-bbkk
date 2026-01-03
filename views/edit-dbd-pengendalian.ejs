@@ -1,0 +1,87 @@
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+
+    <header class="main-header">
+        <h1>Edit Data Fogging DBD</h1>
+        <a href="/edit/dbd-pengendalian" class="btn-back">← Kembali</a>
+    </header>
+
+    <div class="form-container">
+        <form action="/edit/dbd-pengendalian/update" method="POST">
+
+            <input type="hidden" name="id" value="<%= dataToEdit.id %>">
+
+            <!-- TANGGAL -->
+            <div class="form-group">
+                <label>Tanggal</label>
+                <input type="date" name="TANGGAL"
+                       value="<%= dataToEdit.TANGGAL.toISOString().slice(0,10) %>" required>
+            </div>
+
+            <!-- WILKER -->
+            <div class="form-group">
+                <label>Wilayah Kerja (WILKER)</label>
+                <input type="text" name="WILKER"
+                       value="<%= dataToEdit.WILKER %>" required>
+            </div>
+
+            <!-- AREA -->
+            <div class="form-group">
+                <label>Area</label>
+                <input type="text" name="AREA"
+                       value="<%= dataToEdit.AREA %>" required>
+            </div>
+
+            <!-- LOKASI -->
+            <div class="form-group">
+                <label>Lokasi</label>
+                <input type="text" name="LOKASI"
+                       value="<%= dataToEdit.LOKASI %>" required>
+            </div>
+
+            <!-- LUAS -->
+            <div class="form-group">
+                <label>Luas Area (m²)</label>
+                <input type="number" step="0.1" name="LUAS_M2"
+                       value="<%= dataToEdit.LUAS_M2 %>" required>
+            </div>
+
+            <!-- RUMAH -->
+            <div class="form-group">
+                <label>Jumlah Rumah</label>
+                <input type="number" name="JUMLAH_RUMAH"
+                       value="<%= dataToEdit.JUMLAH_RUMAH %>" required>
+            </div>
+
+            <!-- MERK DAGANG -->
+            <div class="form-group">
+                <label>Merk Dagang</label>
+                <input type="text" name="MERK_DAGANG"
+                       value="<%= dataToEdit.MERK_DAGANG %>">
+            </div>
+
+            <!-- JUMLAH LITER -->
+            <div class="form-group">
+                <label>Jumlah Liter</label>
+                <input type="number" step="0.1" name="JUMLAH_L"
+                       value="<%= dataToEdit.JUMLAH_L %>">
+            </div>
+
+            <!-- SOLAR -->
+            <div class="form-group">
+                <label>Campuran Solar (ml)</label>
+                <input type="number" step="0.1" name="CAMPURAN_SOLAR"
+                       value="<%= dataToEdit.CAMPURAN_SOLAR %>">
+            </div>
+
+            <!-- TOMBOL -->
+            <button type="submit" class="btn-submit">Update Data</button>
+
+        </form>
+    </div>
+
+</main>
+
+<%- include('partials/footer') %>

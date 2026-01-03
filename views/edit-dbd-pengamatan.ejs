@@ -1,0 +1,65 @@
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+
+    <h1>Edit Data Pengamatan DBD</h1>
+
+    <a href="/edit/dbd-pengamatan" class="btn-back">← Kembali</a>
+
+    <div class="form-container">
+        <form action="/edit/dbd-pengamatan/update" method="POST">
+
+            <input type="hidden" name="id" value="<%= dataToEdit.id %>">
+
+            <div class="form-group">
+                <label>Bulan</label>
+                <input type="month" name="BULAN" value="<%= dataToEdit.BULAN %>" required>
+            </div>
+
+            <div class="form-group">
+                <label>Wilker</label>
+                <input type="text" name="WILKER" value="<%= dataToEdit.WILKER %>" required>
+            </div>
+
+            <div class="form-group">
+                <label>Area</label>
+                <select name="AREA">
+                    <option value="Perimeter" <%= dataToEdit.AREA === 'Perimeter' ? 'selected' : '' %>>Perimeter</option>
+                    <option value="Buffer" <%= dataToEdit.AREA === 'Buffer' ? 'selected' : '' %>>Buffer</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Lokasi</label>
+                <input type="text" name="LOKASI" value="<%= dataToEdit.LOKASI %>" required>
+            </div>
+
+            <div class="form-group">
+                <label>Rumah Diperiksa</label>
+                <input type="number" name="RUMAH_DIPERIKSA" value="<%= dataToEdit.RUMAH_DIPERIKSA %>" required>
+            </div>
+
+            <div class="form-group">
+                <label>Rumah Positif</label>
+                <input type="number" name="RUMAH_POSITIF" value="<%= dataToEdit.RUMAH_POSITIF %>" required>
+            </div>
+
+            <div class="form-group">
+                <label>Kontainer Diperiksa</label>
+                <input type="number" name="KONTAINER_DIPERIKSA" value="<%= dataToEdit.KONTAINER_DIPERIKSA %>" required>
+            </div>
+
+            <div class="form-group">
+                <label>Kontainer Positif</label>
+                <input type="number" name="KONTAINER_POSITIF" value="<%= dataToEdit.KONTAINER_POSITIF %>" required>
+            </div>
+
+            <button type="submit" class="btn-submit">Simpan Perubahan</button>
+
+        </form>
+    </div>
+
+</main>
+
+<%- include('partials/footer') %>

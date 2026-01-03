@@ -1,0 +1,125 @@
+<!-- views/input-lalat.ejs -->
+
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+    <header class="main-header">
+        <h1>Input Data Survei Lalat</h1>
+        <a href="/input" class="btn-back">← Kembali ke Pilihan</a>
+    </header>
+
+    <div class="form-container">
+        <form action="/input/lalat" method="POST" id="formLalat">
+            
+            <!-- Tanggal -->
+            <div class="form-group">
+                <label for="tanggal">Tanggal Survei <span style="color:red">*</span></label>
+                <input type="date" id="tanggal" name="tanggal" required>
+            </div>
+
+            <!-- Wilker (Updated List) -->
+            <div class="form-group">
+                <label for="wilker">Wilayah Kerja (Wilker) <span style="color:red">*</span></label>
+                <select id="wilker" name="wilker" required>
+                    <option value="">-- Pilih Wilker --</option>
+                    <option value="JUANDA">JUANDA</option>
+                    <option value="PERAK">PERAK</option>
+                    <option value="GRESIK">GRESIK</option>
+                    <option value="KALIANGET">KALIANGET</option>
+                    <option value="DHOHO">DHOHO</option>
+                </select>
+            </div>
+
+            <!-- Lokasi -->
+            <div class="form-group">
+                <label for="lokasi">Lokasi Spesifik <span style="color:red">*</span></label>
+                <input type="text" id="lokasi" name="lokasi" placeholder="Contoh: TPS Terminal 1" required>
+            </div>
+
+            <!-- Kepadatan (Desimal, Max 1 digit belakang koma) -->
+            <div class="form-group">
+                <label for="kepadatan_ekor">Kepadatan (ekor) <span style="color:red">*</span></label>
+                <input type="number" id="kepadatan_ekor" name="kepadatan_ekor" 
+                       min="0" step="0.1" placeholder="Contoh: 1.5" required 
+                       onblur="formatOneDecimal(this)">
+            </div>
+
+            <!-- Suhu (Desimal) -->
+            <div class="form-group">
+                <label for="suhu">Suhu (°C) <span style="color:red">*</span></label>
+                <input type="number" id="suhu" name="suhu" 
+                       min="0" step="0.1" placeholder="Contoh: 30.5" required
+                       onblur="formatOneDecimal(this)">
+            </div>
+
+            <!-- Kelembapan (Desimal) -->
+            <div class="form-group">
+                <label for="kelembapan">Kelembapan (%) <span style="color:red">*</span></label>
+                <input type="number" id="kelembapan" name="kelembapan" 
+                       min="0" step="0.1" placeholder="Contoh: 75.2" required
+                       onblur="formatOneDecimal(this)">
+            </div>
+
+            <!-- Kecepatan Angin (Desimal) -->
+            <div class="form-group">
+                <label for="kecepatan_angin">Kecepatan Angin (m/s) <span style="color:red">*</span></label>
+                <input type="number" id="kecepatan_angin" name="kecepatan_angin" 
+                       min="0" step="0.1" placeholder="Contoh: 0.2" required
+                       onblur="formatOneDecimal(this)">
+            </div>
+
+            <!-- Pencahayaan (Integer / Bilangan Bulat) -->
+            <div class="form-group">
+                <label for="pencahayaan">Pencahayaan (Lux) <span style="color:red">*</span></label>
+                <input type="number" id="pencahayaan" name="pencahayaan" 
+                       min="0" step="1" placeholder="Contoh: 1500 (Wajib Angka Bulat)" required
+                       onkeypress="return event.charCode >= 48 && event.charCode <= 57">
+            </div>
+
+            <!-- Checkbox Validasi -->
+            <div class="form-group checkbox-group" style="margin-top: 20px; display: flex; align-items: center; gap: 10px;">
+                <input type="checkbox" id="checkValid" style="width: 20px; height: 20px; cursor: pointer;">
+                <label for="checkValid" style="cursor: pointer; font-weight: bold;">
+                    Data yang saya input sudah valid dan benar.
+                </label>
+            </div>
+
+            <!-- Tombol Submit -->
+            <button type="submit" id="btnSimpan" class="btn-submit" disabled style="opacity: 0.5; cursor: not-allowed;">
+                Simpan Data
+            </button>
+        </form>
+    </div>
+</main>
+
+<!-- SCRIPT PENGATUR FORMAT ANGKA & TOMBOL -->
+<script>
+    // 1. Logic Checkbox untuk Enable Tombol Simpan
+    const checkBox = document.getElementById('checkValid');
+    const btnSimpan = document.getElementById('btnSimpan');
+
+    checkBox.addEventListener('change', function() {
+        if (this.checked) {
+            btnSimpan.disabled = false;
+            btnSimpan.style.opacity = '1';
+            btnSimpan.style.cursor = 'pointer';
+        } else {
+            btnSimpan.disabled = true;
+            btnSimpan.style.opacity = '0.5';
+            btnSimpan.style.cursor = 'not-allowed';
+        }
+    });
+
+    // 2. Fungsi Format 1 Angka Belakang Koma
+    function formatOneDecimal(input) {
+        if (input.value !== '') {
+            let val = parseFloat(input.value);
+            if (val < 0) val = 0; // Cegah minus manual
+            // Membulatkan ke 1 desimal (contoh: 30.55 -> 30.6, 30 -> 30.0)
+            input.value = Math.round(val * 10) / 10;
+        }
+    }
+</script>
+
+<%- include('partials/footer') %>

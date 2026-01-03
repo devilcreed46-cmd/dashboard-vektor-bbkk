@@ -1,0 +1,165 @@
+<!-- views/edit-lalat.ejs -->
+
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+    
+    <header class="main-header">
+        <h1>Edit Data Survei Lalat</h1>
+        <a href="/input/edit/lalat" class="btn-back">← Kembali ke Daftar Data</a>
+    </header>
+
+    <div class="form-container">
+        <form action="/input/update/lalat" method="POST" id="formLalat">
+
+            <!-- ID tersembunyi untuk update -->
+            <input type="hidden" name="id" value="<%= data.id %>">
+
+            <!-- Tanggal -->
+            <div class="form-group">
+                <label for="tanggal">Tanggal Survei <span style="color:red">*</span></label>
+                <input 
+                    type="date" 
+                    id="tanggal" 
+                    name="tanggal" 
+                    required
+                    value="<%= new Date(data.tanggal).toISOString().slice(0,10) %>">
+            </div>
+
+            <!-- Wilker -->
+            <div class="form-group">
+                <label for="wilker">Wilayah Kerja (Wilker) <span style="color:red">*</span></label>
+                <select id="wilker" name="wilker" required>
+                    <% const wilkers = ["JUANDA","PERAK","GRESIK","KALIANGET","DHOHO"]; %>
+                    <% wilkers.forEach(w => { %>
+                        <option value="<%= w %>" <%= data.wilker === w ? "selected" : "" %>><%= w %></option>
+                    <% }); %>
+                </select>
+            </div>
+
+            <!-- Lokasi -->
+            <div class="form-group">
+                <label for="lokasi">Lokasi Spesifik <span style="color:red">*</span></label>
+                <input 
+                    type="text" 
+                    id="lokasi" 
+                    name="lokasi" 
+                    required
+                    value="<%= data.lokasi %>">
+            </div>
+
+            <!-- Kepadatan -->
+            <div class="form-group">
+                <label for="kepadatan_ekor">Kepadatan (ekor) <span style="color:red">*</span></label>
+                <input 
+                    type="number"
+                    id="kepadatan_ekor"
+                    name="kepadatan_ekor"
+                    step="0.1"
+                    min="0"
+                    required
+                    onblur="formatOneDecimal(this)"
+                    value="<%= data.kepadatan_ekor %>">
+            </div>
+
+            <!-- Suhu -->
+            <div class="form-group">
+                <label for="suhu">Suhu (°C) <span style="color:red">*</span></label>
+                <input 
+                    type="number"
+                    id="suhu"
+                    name="suhu"
+                    step="0.1"
+                    min="0"
+                    required
+                    onblur="formatOneDecimal(this)"
+                    value="<%= data.suhu %>">
+            </div>
+
+            <!-- Kelembapan -->
+            <div class="form-group">
+                <label for="kelembapan">Kelembapan (%) <span style="color:red">*</span></label>
+                <input 
+                    type="number"
+                    id="kelembapan"
+                    name="kelembapan"
+                    step="0.1"
+                    min="0"
+                    required
+                    onblur="formatOneDecimal(this)"
+                    value="<%= data.kelembapan %>">
+            </div>
+
+            <!-- Kecepatan Angin -->
+            <div class="form-group">
+                <label for="kecepatan_angin">Kecepatan Angin (m/s) <span style="color:red">*</span></label>
+                <input 
+                    type="number"
+                    id="kecepatan_angin"
+                    name="kecepatan_angin"
+                    step="0.1"
+                    min="0"
+                    required
+                    onblur="formatOneDecimal(this)"
+                    value="<%= data.kecepatan_angin %>">
+            </div>
+
+            <!-- Pencahayaan -->
+            <div class="form-group">
+                <label for="pencahayaan">Pencahayaan (Lux) <span style="color:red">*</span></label>
+                <input 
+                    type="number"
+                    id="pencahayaan"
+                    name="pencahayaan"
+                    step="1"
+                    min="0"
+                    required
+                    value="<%= data.pencahayaan %>">
+            </div>
+
+            <!-- Checkbox Validasi -->
+            <div class="form-group checkbox-group" style="margin-top: 20px; display: flex; align-items: center; gap: 10px;">
+                <input type="checkbox" id="checkValid" style="width: 20px; height: 20px; cursor: pointer;">
+                <label for="checkValid" style="cursor: pointer; font-weight: bold;">
+                    Saya memastikan data ini sudah benar.
+                </label>
+            </div>
+
+            <!-- Tombol Update -->
+            <button 
+                type="submit" 
+                id="btnUpdate" 
+                class="btn-submit" 
+                disabled 
+                style="opacity: 0.5; cursor: not-allowed;">
+                Update Data
+            </button>
+
+        </form>
+    </div>
+
+</main>
+
+<script>
+    // Enable tombol update
+    const check = document.getElementById('checkValid');
+    const btn = document.getElementById('btnUpdate');
+
+    check.addEventListener('change', () => {
+        btn.disabled = !check.checked;
+        btn.style.opacity = check.checked ? "1" : "0.5";
+        btn.style.cursor = check.checked ? "pointer" : "not-allowed";
+    });
+
+    // Number formatter
+    function formatOneDecimal(input) {
+        if (input.value !== "") {
+            let v = parseFloat(input.value);
+            if (v < 0) v = 0;
+            input.value = Math.round(v * 10) / 10;
+        }
+    }
+</script>
+
+<%- include('partials/footer') %>

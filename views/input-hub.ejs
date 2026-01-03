@@ -1,0 +1,57 @@
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+    <header class="main-header">
+        <h1><%= locals.mode === 'edit' ? 'Pilih Data untuk Edit/Update' : 'Pilih Jenis Input Data Baru' %></h1>
+        <p>
+            Pilih salah satu vektor untuk 
+            <%= locals.mode === 'edit' ? 'mengedit data yang sudah ada.' : 'memulai input data baru.' %>
+        </p>
+    </header>
+
+    <div class="data-grid" style="margin-top: 2rem;">
+        <% const routePrefix = locals.mode === 'edit' ? '/input/edit/' : '/input/'; %>
+
+        <a href="<%= routePrefix %>lalat" class="input-card-link">
+            <div class="card"><h4>Data Lalat</h4><p>Formulir untuk data survei kepadatan lalat.</p></div>
+        </a>
+
+        <a href="<%= routePrefix %>kecoa" class="input-card-link">
+            <div class="card"><h4>Data Kecoa</h4><p>Formulir untuk data hasil survei kecoa.</p></div>
+        </a>
+
+        <a href="<%= routePrefix %>tikus-pengawasan" class="input-card-link">
+            <div class="card"><h4>Pengawasan Tikus</h4><p>Formulir untuk data hasil pemasangan perangkap.</p></div>
+        </a>
+
+        <a href="<%= routePrefix %>tikus-kondisi" class="input-card-link">
+            <div class="card"><h4>Kondisi Lingkungan Tikus</h4><p>Formulir untuk data observasi lingkungan.</p></div>
+        </a>
+
+        <a href="<%= routePrefix %>malaria" class="input-card-link">
+            <div class="card"><h4>Data Malaria</h4><p>Formulir untuk data survei nyamuk Anopheles.</p></div>
+        </a>
+
+        <a href="<%= routePrefix %>dbd-pengamatan" class="input-card-link">
+            <div class="card"><h4>Pengamatan Jentik DBD</h4><p>Formulir untuk data hasil survei jentik.</p></div>
+        </a>
+
+        <a href="<%= routePrefix %>dbd-pengendalian" class="input-card-link">
+            <div class="card"><h4>Pengendalian DBD</h4><p>Formulir untuk data kegiatan pengendalian (fogging).</p></div>
+        </a>
+
+        <!-- ========================================= -->
+        <!-- KARTU BARU UPLOAD DATA LARVA (SESUAI PERMINTAAN) -->
+        <!-- ========================================= -->
+        <a href="<%= routePrefix %>larva-upload" class="input-card-link">
+            <div class="card larva-card">
+                <h4>Upload Data Larva (Excel)</h4>
+                <p>Unggah file .xlsx hasil survei larva Aedes aegypti.</p>
+            </div>
+        </a>
+        <!-- ========================================= -->
+    </div>
+</main>
+
+<%- include('partials/footer') %>

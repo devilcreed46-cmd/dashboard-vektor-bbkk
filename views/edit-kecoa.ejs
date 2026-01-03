@@ -1,0 +1,93 @@
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+    <header class="main-header">
+        <h1>Edit Data Survei Kecoa</h1>
+        <a href="/edit/kecoa" class="btn-back">← Kembali ke Daftar</a>
+    </header>
+
+    <div class="form-container">
+        <form action="/edit/kecoa/update" method="POST">
+
+            <!-- ID (Hidden) -->
+            <input type="hidden" name="id" value="<%= dataToEdit.id %>">
+
+            <!-- TANGGAL -->
+            <div class="form-group">
+                <label for="TANGGAL">Tanggal Survei <span style="color:red">*</span></label>
+                <input type="date" id="TANGGAL" name="TANGGAL" 
+                       value="<%= dataToEdit.TANGGAL.toISOString().slice(0,10) %>" required>
+            </div>
+
+            <!-- WILKER -->
+            <div class="form-group">
+                <label for="WILKER">Wilayah Kerja (WILKER) <span style="color:red">*</span></label>
+                <input type="text" id="WILKER" name="WILKER" 
+                       value="<%= dataToEdit.WILKER %>" required>
+            </div>
+
+            <!-- LOKASI -->
+            <div class="form-group">
+                <label for="LOKASI_PENGAMATAN">Lokasi Pengamatan <span style="color:red">*</span></label>
+                <input type="text" id="LOKASI_PENGAMATAN" name="LOKASI_PENGAMATAN"
+                       value="<%= dataToEdit.LOKASI_PENGAMATAN %>" required>
+            </div>
+
+            <!-- JUMLAH PERANGKAP -->
+            <div class="form-group">
+                <label for="JUMLAH_PERANGKAP">Jumlah Perangkap</label>
+                <input type="number" id="JUMLAH_PERANGKAP" name="JUMLAH_PERANGKAP"
+                       value="<%= dataToEdit.JUMLAH_PERANGKAP %>">
+            </div>
+
+            <!-- JUMLAH TERTANGKAP -->
+            <div class="form-group">
+                <label for="JUMLAH_TERTANGKAP">Jumlah Kecoa Tertangkap</label>
+                <input type="number" id="JUMLAH_TERTANGKAP" name="JUMLAH_TERTANGKAP"
+                       value="<%= dataToEdit.JUMLAH_TERTANGKAP %>">
+            </div>
+
+            <!-- P. AMERICANA -->
+            <div class="form-group">
+                <label for="P_AMERICANA">Periplaneta americana</label>
+                <input type="number" id="P_AMERICANA" name="P_AMERICANA"
+                       value="<%= dataToEdit.P_AMERICANA %>">
+            </div>
+
+            <!-- P. BRANCA -->
+            <div class="form-group">
+                <label for="P_BRANCA">Periplaneta branca</label>
+                <input type="number" id="P_BRANCA" name="P_BRANCA"
+                       value="<%= dataToEdit.P_BRANCA %>">
+            </div>
+
+            <!-- B. GERMANICA -->
+            <div class="form-group">
+                <label for="B_GERMANICA">Blattella germanica</label>
+                <input type="number" id="B_GERMANICA" name="B_GERMANICA"
+                       value="<%= dataToEdit.B_GERMANICA %>">
+            </div>
+
+            <!-- B. ORIENTALIS -->
+            <div class="form-group">
+                <label for="B_ORIENTALIS">Blatta orientalis</label>
+                <input type="number" id="B_ORIENTALIS" name="B_ORIENTALIS"
+                       value="<%= dataToEdit.B_ORIENTALIS %>">
+            </div>
+
+            <!-- OTHER SPECIES -->
+            <div class="form-group">
+                <label for="ANOTHER_SPECIES">Species Lain</label>
+                <input type="number" id="ANOTHER_SPECIES" name="ANOTHER_SPECIES"
+                       value="<%= dataToEdit.ANOTHER_SPECIES %>">
+            </div>
+
+            <!-- BUTTON SAVE -->
+            <button type="submit" class="btn-submit">Simpan Perubahan</button>
+
+        </form>
+    </div>
+</main>
+
+<%- include('partials/footer') %>

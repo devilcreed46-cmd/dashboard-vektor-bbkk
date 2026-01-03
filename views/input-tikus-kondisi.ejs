@@ -1,0 +1,139 @@
+<!-- views/input-tikus-kondisi.ejs -->
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+    <header class="main-header">
+        <h1>Input Kondisi Lingkungan Tikus</h1>
+        <a href="/input" class="btn-back">← Kembali</a>
+    </header>
+
+    <div class="form-container">
+        <form action="/input/tikus-kondisi" method="POST" id="formKondisi">
+            
+            <!-- Tanggal -->
+            <div class="form-group">
+                <label for="TANGGAL">Tanggal <span style="color:red">*</span></label>
+                <input type="date" id="TANGGAL" name="TANGGAL" required>
+            </div>
+
+            <!-- Wilker (Dropdown) -->
+            <div class="form-group">
+                <label for="WILKER">Wilayah Kerja <span style="color:red">*</span></label>
+                <select id="WILKER" name="WILKER" required>
+                    <option value="">-- Pilih Wilker --</option>
+                    <option value="JUANDA">JUANDA</option>
+                    <option value="PERAK">PERAK</option>
+                    <option value="GRESIK">GRESIK</option>
+                    <option value="KALIANGET">KALIANGET</option>
+                    <option value="DHOHO">DHOHO</option>
+                </select>
+            </div>
+
+            <!-- Lokasi -->
+            <div class="form-group">
+                <label for="LOKASI">Lokasi Spesifik <span style="color:red">*</span></label>
+                <input type="text" id="LOKASI" name="LOKASI" placeholder="Contoh: Gudang Kargo A" required>
+            </div>
+
+            <!-- DROPDOWN KONDISI LINGKUNGAN -->
+            
+            <div class="form-group">
+                <label for="KOTORAN">Ditemukan Kotoran Tikus? <span style="color:red">*</span></label>
+                <select id="KOTORAN" name="KOTORAN" required>
+                    <option value="TIDAK ADA">TIDAK ADA</option>
+                    <option value="ADA">ADA</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="BAU_AIR_SENI">Tercium Bau Air Seni? <span style="color:red">*</span></label>
+                <select id="BAU_AIR_SENI" name="BAU_AIR_SENI" required>
+                    <option value="TIDAK BERBAU">TIDAK BERBAU</option>
+                    <option value="ADA">ADA</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="BEKAS_GIGITAN">Ditemukan Bekas Gigitan? <span style="color:red">*</span></label>
+                <select id="BEKAS_GIGITAN" name="BEKAS_GIGITAN" required>
+                    <option value="TIDAK ADA">TIDAK ADA</option>
+                    <option value="ADA">ADA</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="GENANGAN_AIR">Ada Genangan Air? <span style="color:red">*</span></label>
+                <select id="GENANGAN_AIR" name="GENANGAN_AIR" required>
+                    <option value="TIDAK ADA">TIDAK ADA</option>
+                    <option value="ADA">ADA</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="KEBERADAAN_SAMPAH">Keberadaan Sampah? <span style="color:red">*</span></label>
+                <select id="KEBERADAAN_SAMPAH" name="KEBERADAAN_SAMPAH" required>
+                    <option value="TIDAK ADA">TIDAK ADA</option>
+                    <option value="ADA">ADA</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="KONDISI_TPS">Kondisi TPS <span style="color:red">*</span></label>
+                <select id="KONDISI_TPS" name="KONDISI_TPS" required>
+                    <option value="BAIK">BAIK</option>
+                    <option value="BURUK">BURUK</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="KONDISI_SELOKAN">Kondisi Selokan <span style="color:red">*</span></label>
+                <select id="KONDISI_SELOKAN" name="KONDISI_SELOKAN" required>
+                    <option value="BAIK">BAIK</option>
+                    <option value="BURUK">BURUK</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="RIWAYAT_BANJIR">Riwayat Banjir <span style="color:red">*</span></label>
+                <select id="RIWAYAT_BANJIR" name="RIWAYAT_BANJIR" required>
+                    <option value="TIDAK ADA">TIDAK ADA</option>
+                    <option value="ADA">ADA</option>
+                </select>
+            </div>
+
+            <!-- Checkbox Validasi -->
+            <div class="form-group checkbox-group" style="margin-top: 20px; display: flex; align-items: center; gap: 10px;">
+                <input type="checkbox" id="checkValid" style="width: 20px; height: 20px; cursor: pointer;">
+                <label for="checkValid" style="cursor: pointer; font-weight: bold;">
+                    Data yang saya input sudah valid dan benar.
+                </label>
+            </div>
+
+            <!-- Tombol Submit -->
+            <button type="submit" id="btnSimpan" class="btn-submit" disabled style="opacity: 0.5; cursor: not-allowed;">
+                Simpan Data
+            </button>
+        </form>
+    </div>
+</main>
+
+<!-- SCRIPT VALIDASI CHECKBOX -->
+<script>
+    const checkBox = document.getElementById('checkValid');
+    const btnSimpan = document.getElementById('btnSimpan');
+
+    checkBox.addEventListener('change', function() {
+        if (this.checked) {
+            btnSimpan.disabled = false;
+            btnSimpan.style.opacity = '1';
+            btnSimpan.style.cursor = 'pointer';
+        } else {
+            btnSimpan.disabled = true;
+            btnSimpan.style.opacity = '0.5';
+            btnSimpan.style.cursor = 'not-allowed';
+        }
+    });
+</script>
+
+<%- include('partials/footer') %>

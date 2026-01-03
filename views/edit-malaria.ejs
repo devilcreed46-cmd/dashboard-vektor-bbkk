@@ -1,0 +1,159 @@
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+
+    <header class="main-header">
+        <h1>Edit Data Survei Malaria (Anopheles)</h1>
+        <a href="/edit/malaria" class="btn-back">← Kembali</a>
+    </header>
+
+    <div class="form-container">
+        <form action="/edit/malaria/update" method="POST">
+
+            <!-- ID -->
+            <input type="hidden" name="id" value="<%= dataToEdit.id %>">
+
+            <!-- Tanggal -->
+            <div class="form-group">
+                <label>Tanggal <span style="color:red">*</span></label>
+                <input type="date" name="TANGGAL" required
+                       value="<%= dataToEdit.TANGGAL.toISOString().slice(0,10) %>">
+            </div>
+
+            <!-- Wilker -->
+            <div class="form-group">
+                <label>Wilayah Kerja (Wilker) <span style="color:red">*</span></label>
+                <input type="text" name="WILKER" required value="<%= dataToEdit.WILKER %>">
+            </div>
+
+            <!-- Tipe Kegiatan -->
+            <div class="form-group">
+                <label>Tipe Survei</label>
+                <select name="TIPE">
+                    <option value="UOD" <%= dataToEdit.TIPE === 'UOD' ? 'selected' : '' %>>UOD</option>
+                    <option value="UOL" <%= dataToEdit.TIPE === 'UOL' ? 'selected' : '' %>>UOL</option>
+                    <option value="DD"  <%= dataToEdit.TIPE === 'DD' ? 'selected' : '' %>>DD</option>
+                    <option value="KD"  <%= dataToEdit.TIPE === 'KD' ? 'selected' : '' %>>KD</option>
+                </select>
+            </div>
+
+            <!-- Lokasi -->
+            <div class="form-group">
+                <label>Lokasi Survei <span style="color:red">*</span></label>
+                <input type="text" name="LOKASI" required value="<%= dataToEdit.LOKASI %>">
+            </div>
+
+            <!-- Jam Mulai -->
+            <div class="form-group">
+                <label>Jam Mulai</label>
+                <input type="time" name="JAM_MULAI" value="<%= dataToEdit.JAM_MULAI %>">
+            </div>
+
+            <!-- Jam Selesai -->
+            <div class="form-group">
+                <label>Jam Selesai</label>
+                <input type="time" name="JAM_SELESAI" value="<%= dataToEdit.JAM_SELESAI %>">
+            </div>
+
+            <!-- JUMLAH-NYA -->
+            <div class="form-group">
+                <label>Jumlah UOD</label>
+                <input type="number" name="JUMLAH_UOD" min="0" 
+                       value="<%= dataToEdit.JUMLAH_UOD %>">
+            </div>
+
+            <div class="form-group">
+                <label>Jumlah UOL</label>
+                <input type="number" name="JUMLAH_UOL" min="0" 
+                       value="<%= dataToEdit.JUMLAH_UOL %>">
+            </div>
+
+            <div class="form-group">
+                <label>Jumlah DD</label>
+                <input type="number" name="JUMLAH_DD" min="0" 
+                       value="<%= dataToEdit.JUMLAH_DD %>">
+            </div>
+
+            <div class="form-group">
+                <label>Jumlah KD</label>
+                <input type="number" name="JUMLAH_KD" min="0" 
+                       value="<%= dataToEdit.JUMLAH_KD %>">
+            </div>
+
+            <!-- Kondisi Lingkungan -->
+            <div class="form-group">
+                <label>Temperatur (°C)</label>
+                <input type="number" step="0.1" name="TEMPERATUR" 
+                       value="<%= dataToEdit.TEMPERATUR %>">
+            </div>
+
+            <div class="form-group">
+                <label>Kelembapan (%)</label>
+                <input type="number" step="0.1" name="KELEMBAPAN" 
+                       value="<%= dataToEdit.KELEMBAPAN %>">
+            </div>
+
+            <div class="form-group">
+                <label>Kecepatan Angin (m/s)</label>
+                <input type="number" step="0.1" name="KECEPATAN_ANGIN" 
+                       value="<%= dataToEdit.KECEPATAN_ANGIN %>">
+            </div>
+
+            <div class="form-group">
+                <label>Umpan Orang</label>
+                <input type="number" name="UMPAN_ORANG" min="0" 
+                       value="<%= dataToEdit.UMPAN_ORANG %>">
+            </div>
+
+            <!-- MBR -->
+            <h3 style="margin-top:20px;">M Biting Rate (MBR)</h3>
+
+            <div class="form-group">
+                <label>MBR – Anopheles Subpictus</label>
+                <input type="number" name="MBR_ANOPHELES_SUBPICTUS" min="0"
+                       value="<%= dataToEdit.MBR_ANOPHELES_SUBPICTUS %>">
+            </div>
+
+            <div class="form-group">
+                <label>MBR – Anopheles Sundaicus</label>
+                <input type="number" name="MBR_ANOPHELES_SUNDAICUS" min="0"
+                       value="<%= dataToEdit.MBR_ANOPHELES_SUNDAICUS %>">
+            </div>
+
+            <div class="form-group">
+                <label>MBR – Spesies Lain</label>
+                <input type="number" name="MBR_ANOPHELES_OTHER" min="0"
+                       value="<%= dataToEdit.MBR_ANOPHELES_OTHER %>">
+            </div>
+
+            <!-- MHD -->
+            <h3 style="margin-top:20px;">M Hour Density (MHD)</h3>
+
+            <div class="form-group">
+                <label>MHD – Anopheles Subpictus</label>
+                <input type="number" name="MHD_ANOPHELES_SUBPICTUS" min="0"
+                       value="<%= dataToEdit.MHD_ANOPHELES_SUBPICTUS %>">
+            </div>
+
+            <div class="form-group">
+                <label>MHD – Anopheles Sundaicus</label>
+                <input type="number" name="MHD_ANOPHELES_SUNDAICUS" min="0"
+                       value="<%= dataToEdit.MHD_ANOPHELES_SUNDAICUS %>">
+            </div>
+
+            <div class="form-group">
+                <label>MHD – Spesies Lain</label>
+                <input type="number" name="MHD_ANOPHELES_OTHER" min="0"
+                       value="<%= dataToEdit.MHD_ANOPHELES_OTHER %>">
+            </div>
+
+            <!-- SIMPAN -->
+            <button type="submit" class="btn-submit">Simpan Perubahan</button>
+
+        </form>
+    </div>
+
+</main>
+
+<%- include('partials/footer') %>

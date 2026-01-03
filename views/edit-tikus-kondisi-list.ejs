@@ -1,0 +1,71 @@
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+    <h1>Pilih Data Kondisi Lingkungan Tikus untuk Diedit</h1>
+
+    <!-- FILTER BOX -->
+    <div class="filter-box">
+        <form action="/edit/tikus-kondisi" method="GET" class="filter-form">
+
+            <div class="filter-item">
+                <label for="start">Dari tanggal:</label>
+                <input type="date" id="start" name="start" value="<%= start || '' %>">
+            </div>
+
+            <div class="filter-item">
+                <label for="end">Sampai tanggal:</label>
+                <input type="date" id="end" name="end" value="<%= end || '' %>">
+            </div>
+
+            <button type="submit" class="btn-submit-filter">Filter</button>
+            <a href="/edit/tikus-kondisi" class="btn-reset-filter">Reset</a>
+        </form>
+    </div>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Tanggal</th>
+                <th>Wilker</th>
+                <th>Lokasi</th>
+                <th>Kotoran</th>
+                <th>Bau Air Seni</th>
+                <th>Bekas Gigitan</th>
+                <th>Genangan Air</th>
+                <th>Keberadaan Sampah</th>
+                <th>Kondisi TPS</th>
+                <th>Kondisi Selokan</th>
+                <th>Riwayat Banjir</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% data.forEach(row => { %>
+                <tr>
+                    <td><%= row.tanggal %></td>
+                    <td><%= row.wilker %></td>
+                    <td><%= row.lokasi %></td>
+                    <td><%= row.kotoran %></td>
+                    <td><%= row.bau_air_seni %></td>
+                    <td><%= row.bekas_gigitan %></td>
+                    <td><%= row.genangan_air %></td>
+                    <td><%= row.keberadaan_sampah %></td>
+                    <td><%= row.kondisi_tps %></td>
+                    <td><%= row.kondisi_selokan %></td>
+                    <td><%= row.riwayat_banjir %></td>
+
+                    <td>
+                        <a href="/edit/tikus-kondisi/<%= row.id %>" class="btn-edit">
+                            Edit
+                        </a>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+
+</main>
+
+<%- include('partials/footer') %>

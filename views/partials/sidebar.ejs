@@ -1,0 +1,30 @@
+<nav class="sidebar">
+    <div class="logo-container">
+        <img src="/asset/Logo.png" alt="Logo Instansi">
+    </div>
+
+    <div class="sidebar-nav">
+        <% 
+            const titleText = title.toLowerCase();
+            const isDashboardActive = titleText.includes('dashboard');
+            const isInputActive = titleText.includes('input');
+            const isEditActive = titleText.includes('edit') || titleText.includes('update');
+        %>
+        
+        <a href="/dashboard" class="nav-item <%= isDashboardActive ? 'active' : '' %>">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="/input" class="nav-item <%= isInputActive ? 'active' : '' %>">
+            <i class="fas fa-plus-circle"></i>
+            <span>Input Data Baru</span>
+        </a>
+
+        <a href="/edit" class="nav-item <%= isEditActive ? 'active' : '' %>">
+            <i class="fas fa-edit"></i>
+            <span>Edit/Update Data</span>
+        </a>
+        </a>
+    </div>
+</nav>

@@ -1,0 +1,55 @@
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+
+    <h1>Upload Data Larva dari Excel (.xlsx)</h1>
+
+    <div class="upload-box">
+        <h2>Upload Excel</h2>
+        <p>Pilih dokumen formulir survei Aedes</p>
+
+        <form action="/input/larva" method="POST" enctype="multipart/form-data">
+            <label class="upload-btn">
+                Pilih File Excel
+                <input type="file" name="excelFile" accept=".xlsx" required>
+            </label>
+
+            <button class="submit-btn" type="submit">Upload File</button>
+        </form>
+    </div>
+
+</main>
+
+<%- include('partials/footer') %>
+
+<style>
+.upload-box {
+    margin-top: 20px;
+    padding: 30px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 0 10px #ddd;
+    width: 60%;
+}
+.upload-btn {
+    display: inline-block;
+    background: #007bff;
+    padding: 12px 20px;
+    color: white;
+    cursor: pointer;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+.upload-btn input {
+    display: none;
+}
+.submit-btn {
+    padding: 10px 20px;
+    background: #28a745;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+</style>

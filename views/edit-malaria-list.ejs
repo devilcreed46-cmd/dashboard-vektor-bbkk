@@ -1,0 +1,63 @@
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+    <h1>Pilih Data Malaria untuk Diedit</h1>
+
+    <!-- FILTER -->
+    <div class="filter-box">
+        <form action="/edit/malaria" method="GET" class="filter-form">
+
+            <div class="filter-item">
+                <label>Dari tanggal:</label>
+                <input type="date" name="start" value="<%= start || '' %>">
+            </div>
+
+            <div class="filter-item">
+                <label>Sampai tanggal:</label>
+                <input type="date" name="end" value="<%= end || '' %>">
+            </div>
+
+            <button type="submit" class="btn-submit-filter">Filter</button>
+            <a href="/edit/malaria" class="btn-reset-filter">Reset</a>
+        </form>
+    </div>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Tanggal</th>
+                <th>Wilker</th>
+                <th>Tipe</th>
+                <th>Lokasi</th>
+                <th>UOD</th>
+                <th>UOL</th>
+                <th>DD</th>
+                <th>KD</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% data.forEach(row => { %>
+                <tr>
+                    <td><%= row.TANGGAL %></td>
+                    <td><%= row.WILKER %></td>
+                    <td><%= row.TIPE %></td>
+                    <td><%= row.LOKASI %></td>
+                    <td><%= row.JUMLAH_UOD %></td>
+                    <td><%= row.JUMLAH_UOL %></td>
+                    <td><%= row.JUMLAH_DD %></td>
+                    <td><%= row.JUMLAH_KD %></td>
+
+                    <td>
+                        <a href="/edit/malaria/<%= row.id %>" class="btn-edit">Edit</a>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+
+</main>
+
+<%- include('partials/footer') %>

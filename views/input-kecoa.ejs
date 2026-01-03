@@ -1,0 +1,106 @@
+<!-- views/input-kecoa.ejs -->
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+    <header class="main-header">
+        <h1>Input Data Survei Kecoa</h1>
+        <a href="/input" class="btn-back">← Kembali</a>
+    </header>
+
+    <div class="form-container">
+        <form action="/input/kecoa" method="POST" id="formKecoa">
+            
+            <!-- Tanggal -->
+            <div class="form-group">
+                <label for="TANGGAL">Tanggal <span style="color:red">*</span></label>
+                <input type="date" id="TANGGAL" name="TANGGAL" required>
+            </div>
+
+            <!-- Wilker (Dropdown) -->
+            <div class="form-group">
+                <label for="WILKER">Wilayah Kerja <span style="color:red">*</span></label>
+                <select id="WILKER" name="WILKER" required>
+                    <option value="">-- Pilih Wilker --</option>
+                    <option value="JUANDA">JUANDA</option>
+                    <option value="PERAK">PERAK</option>
+                    <option value="GRESIK">GRESIK</option>
+                    <option value="KALIANGET">KALIANGET</option>
+                    <option value="DHOHO">DHOHO</option>
+                </select>
+            </div>
+
+            <!-- Lokasi -->
+            <div class="form-group">
+                <label for="LOKASI_PENGAMATAN">Lokasi Pengamatan <span style="color:red">*</span></label>
+                <input type="text" id="LOKASI_PENGAMATAN" name="LOKASI_PENGAMATAN" placeholder="Contoh: Dapur Karantina" required>
+            </div>
+
+            <!-- Jumlah Perangkap (Integer) -->
+            <div class="form-group">
+                <label for="JUMLAH_PERANGKAP">Jumlah Perangkap (Buah) <span style="color:red">*</span></label>
+                <input type="number" id="JUMLAH_PERANGKAP" name="JUMLAH_PERANGKAP" 
+                       min="0" step="1" placeholder="0" required
+                       onkeypress="return event.charCode >= 48 && event.charCode <= 57">
+            </div>
+
+            <!-- Jumlah Tertangkap (Integer) -->
+            <div class="form-group">
+                <label for="JUMLAH_TERTANGKAP">Jumlah Tertangkap (Ekor) <span style="color:red">*</span></label>
+                <input type="number" id="JUMLAH_TERTANGKAP" name="JUMLAH_TERTANGKAP" 
+                       min="0" step="1" placeholder="0" required
+                       onkeypress="return event.charCode >= 48 && event.charCode <= 57">
+            </div>
+
+            <!-- P. Americana (Integer) -->
+            <div class="form-group">
+                <label for="P_AMERICANA">P. Americana (Ekor) <span style="color:red">*</span></label>
+                <input type="number" id="P_AMERICANA" name="P_AMERICANA" 
+                       min="0" step="1" placeholder="0" required
+                       onkeypress="return event.charCode >= 48 && event.charCode <= 57">
+            </div>
+
+            <!-- B. Germanica (Integer) -->
+            <div class="form-group">
+                <label for="B_GERMANICA">B. Germanica (Ekor) <span style="color:red">*</span></label>
+                <input type="number" id="B_GERMANICA" name="B_GERMANICA" 
+                       min="0" step="1" placeholder="0" required
+                       onkeypress="return event.charCode >= 48 && event.charCode <= 57">
+            </div>
+
+            <!-- Checkbox Validasi -->
+            <div class="form-group checkbox-group" style="margin-top: 20px; display: flex; align-items: center; gap: 10px;">
+                <input type="checkbox" id="checkValid" style="width: 20px; height: 20px; cursor: pointer;">
+                <label for="checkValid" style="cursor: pointer; font-weight: bold;">
+                    Data yang saya input sudah valid dan benar.
+                </label>
+            </div>
+
+            <!-- Tombol Submit -->
+            <button type="submit" id="btnSimpan" class="btn-submit" disabled style="opacity: 0.5; cursor: not-allowed;">
+                Simpan Data
+            </button>
+        </form>
+    </div>
+</main>
+
+<!-- SCRIPT UNTUK CHECKBOX & VALIDASI -->
+<script>
+    const checkBox = document.getElementById('checkValid');
+    const btnSimpan = document.getElementById('btnSimpan');
+
+    // 1. Logic Checkbox Enable/Disable Tombol
+    checkBox.addEventListener('change', function() {
+        if (this.checked) {
+            btnSimpan.disabled = false;
+            btnSimpan.style.opacity = '1';
+            btnSimpan.style.cursor = 'pointer';
+        } else {
+            btnSimpan.disabled = true;
+            btnSimpan.style.opacity = '0.5';
+            btnSimpan.style.cursor = 'not-allowed';
+        }
+    });
+</script>
+
+<%- include('partials/footer') %>

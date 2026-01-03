@@ -1,0 +1,116 @@
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+
+    <header class="main-header">
+        <h1>Edit Data Pengawasan Tikus</h1>
+        <a href="/edit/tikus-pengawasan" class="btn-back">← Kembali ke daftar</a>
+    </header>
+
+    <div class="form-container">
+
+        <form action="/edit/tikus-pengawasan/update" method="POST">
+
+            <!-- ID tersembunyi -->
+            <input type="hidden" name="id" value="<%= dataToEdit.id %>">
+
+            <!-- Tanggal -->
+            <div class="form-group">
+                <label for="tanggal">Tanggal Pengawasan</label>
+                <input 
+                    type="date" 
+                    id="tanggal" 
+                    name="tanggal" 
+                    required
+                    value="<%= dataToEdit.tanggal.toISOString().slice(0,10) %>"
+                >
+            </div>
+
+            <!-- Wilayah Kerja -->
+            <div class="form-group">
+                <label for="wilker">Wilayah Kerja (Wilker)</label>
+                <select id="wilker" name="wilker" required>
+                    <option value="JUANDA" <%= dataToEdit.wilker === 'JUANDA' ? 'selected' : '' %>>JUANDA</option>
+                    <option value="PERAK" <%= dataToEdit.wilker === 'PERAK' ? 'selected' : '' %>>PERAK</option>
+                    <option value="GRESIK" <%= dataToEdit.wilker === 'GRESIK' ? 'selected' : '' %>>GRESIK</option>
+                    <option value="KALIANGET" <%= dataToEdit.wilker === 'KALIANGET' ? 'selected' : '' %>>KALIANGET</option>
+                    <option value="DHOHO" <%= dataToEdit.wilker === 'DHOHO' ? 'selected' : '' %>>DHOHO</option>
+                </select>
+            </div>
+
+            <!-- Lokasi Pemasangan Trap -->
+            <div class="form-group">
+                <label for="lokasi_pemasangan_trap">Lokasi Pemasangan Trap</label>
+                <input 
+                    type="text" 
+                    id="lokasi_pemasangan_trap" 
+                    name="lokasi_pemasangan_trap"
+                    required
+                    value="<%= dataToEdit.lokasi_pemasangan_trap %>"
+                >
+            </div>
+
+            <!-- Jumlah Trap Dipasang -->
+            <div class="form-group">
+                <label for="jumlah_pemasangan_trap">Jumlah Trap Dipasang</label>
+                <input 
+                    type="number" 
+                    id="jumlah_pemasangan_trap" 
+                    name="jumlah_pemasangan_trap"
+                    min="0"
+                    required
+                    value="<%= dataToEdit.jumlah_pemasangan_trap %>"
+                >
+            </div>
+
+            <!-- Jumlah Trap Berisi Tikus -->
+            <div class="form-group">
+                <label for="jumlah_trap_terdapat_tikus">Trap Berisi Tikus</label>
+                <input 
+                    type="number" 
+                    id="jumlah_trap_terdapat_tikus" 
+                    name="jumlah_trap_terdapat_tikus"
+                    min="0"
+                    required
+                    value="<%= dataToEdit.jumlah_trap_terdapat_tikus %>"
+                >
+            </div>
+
+            <!-- Jenis Tikus -->
+            <div class="form-group">
+                <label for="jenis_tikus">Jenis Tikus</label>
+                <input 
+                    type="text" 
+                    id="jenis_tikus" 
+                    name="jenis_tikus"
+                    required
+                    value="<%= dataToEdit.jenis_tikus %>"
+                >
+            </div>
+
+            <!-- Jumlah Tikus -->
+            <div class="form-group">
+                <label for="jumlah_tikus">Jumlah Tikus</label>
+                <input 
+                    type="number" 
+                    id="jumlah_tikus" 
+                    name="jumlah_tikus"
+                    min="0"
+                    required
+                    value="<%= dataToEdit.jumlah_tikus %>"
+                >
+            </div>
+
+            <!-- Tombol Update -->
+            <button type="submit" class="btn-submit">
+                Update Data
+            </button>
+
+        </form>
+
+    </div>
+
+</main>
+
+<%- include('partials/footer') %>

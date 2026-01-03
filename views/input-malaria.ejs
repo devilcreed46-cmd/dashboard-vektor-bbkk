@@ -1,0 +1,213 @@
+<!-- views/input-malaria.ejs -->
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+
+<style>
+    /* Styling khusus agar mirip Excel */
+    .table-responsive { overflow-x: auto; }
+    .excel-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .excel-table th, .excel-table td { border: 1px solid #ccc; padding: 5px; text-align: center; vertical-align: middle; }
+    .excel-table th { background-color: #e6b8af; color: #000; font-weight: bold; } /* Warna Header Merah Muda pudar */
+    .excel-table input { 
+        width: 100%; border: none; text-align: center; background: transparent; outline: none; 
+        font-size: 12px;
+    }
+    .excel-table input:focus { background-color: #e8f0fe; border-bottom: 2px solid #4a69bd; }
+    
+    /* Input yang didisable (warna abu gelap) */
+    .bg-disabled { background-color: #555 !important; } 
+    .bg-disabled input { display: none; }
+
+    .header-section { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .form-group label { font-weight: bold; font-size: 13px; }
+    .form-group input, .form-group select { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+</style>
+
+<main class="main-content">
+    <header class="main-header">
+        <h1>Input Data Survei Malaria (MBS)</h1>
+        <a href="/input" class="btn-back">← Kembali</a>
+    </header>
+
+    <div class="form-container" style="max-width: 100%; padding: 20px;">
+        <form action="/input/malaria" method="POST" id="formMalaria">
+            
+            <!-- INFORMASI UMUM (HEADER) -->
+            <div class="header-section">
+                <div class="form-group">
+                    <label>Tanggal Pelaksanaan <span style="color:red">*</span></label>
+                    <input type="date" name="TANGGAL" required>
+                </div>
+                <div class="form-group">
+                    <label>Wilayah Kerja (Wilker) <span style="color:red">*</span></label>
+                    <select name="WILKER" required>
+                        <option value="">-- Pilih Wilker --</option>
+                        <option value="JUANDA">JUANDA</option>
+                        <option value="PERAK">PERAK</option>
+                        <option value="GRESIK">GRESIK</option>
+                        <option value="KALIANGET">KALIANGET</option>
+                        <option value="DHOHO">DHOHO</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Lokasi Survei (Desa/Dusun) <span style="color:red">*</span></label>
+                    <input type="text" name="LOKASI" placeholder="Contoh: Perimeter (Gudang Api)" required>
+                </div>
+                <div class="form-group">
+                    <label>Jumlah Umpan Orang <span style="color:red">*</span></label>
+                    <input type="number" name="UMPAN_ORANG" value="4" required>
+                </div>
+            </div>
+
+            <!-- TABEL INPUT DETAIL -->
+            <div class="table-responsive">
+                <table class="excel-table">
+                    <thead>
+                        <tr>
+                            <th rowspan="2">No</th>
+                            <th rowspan="2" colspan="2">Jam Penangkapan</th>
+                            <th colspan="2">Anopheles Menggigit (UOD/UOL)</th>
+                            <th colspan="2">Anopheles Hinggap (DD/KD)</th>
+                            <th colspan="3">Lingkungan</th>
+                            <th colspan="2">Spesies (MBR)</th>
+                            <th colspan="2">Spesies (MHD)</th>
+                        </tr>
+                        <tr>
+                            <th>UOD</th><th>UOL</th>
+                            <th>DD</th><th>KD</th>
+                            <th>Suhu (°C)</th><th>RH (%)</th><th>Angin (km/j)</th>
+                            <th>Nama Spesies</th><th>Jml</th>
+                            <th>Nama Spesies</th><th>Jml</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% 
+                        // Script JS Embedded untuk generate jam 18:00 - 06:00
+                        let jamStart = 18; 
+                        let no = 1;
+                        
+                        for(let i=0; i<12; i++) { 
+                            let currentJam = jamStart % 24;
+                            let nextJam = (jamStart + 1) % 24;
+                            
+                            // Format Jam (misal 18, 19, 0, 1) jadi string "18:00"
+                            let strJam = (currentJam < 10 ? '0' : '') + currentJam;
+                            let strNext = (nextJam < 10 ? '0' : '') + nextJam;
+                        %>
+                            <!-- ROW 1: Penangkapan 40 Menit (HLC - UOD/UOL) -->
+                            <tr>
+                                <td rowspan="2"><%= no++ %></td>
+                                <td><input type="text" name="details[<%= i*2 %>][JAM_MULAI]" value="<%= strJam %>:00" readonly></td>
+                                <td><input type="text" name="details[<%= i*2 %>][JAM_SELESAI]" value="<%= strJam %>:40" readonly></td>
+                                
+                                <!-- Input UOD/UOL Aktif -->
+                                <td><input type="number" name="details[<%= i*2 %>][JUMLAH_UOD]" placeholder="0" class="input-hlc"></td>
+                                <td><input type="number" name="details[<%= i*2 %>][JUMLAH_UOL]" placeholder="0" class="input-hlc"></td>
+                                
+                                <!-- Input DD/KD Mati (Gelap) -->
+                                <td class="bg-disabled"><input type="hidden" name="details[<%= i*2 %>][JUMLAH_DD]" value="0"></td>
+                                <td class="bg-disabled"><input type="hidden" name="details[<%= i*2 %>][JUMLAH_KD]" value="0"></td>
+                                
+                                <!-- Lingkungan (Biasanya diisi per jam, kita taruh di row pertama) -->
+                                <td><input type="number" step="0.1" name="details[<%= i*2 %>][TEMPERATUR]" placeholder="-"></td>
+                                <td><input type="number" step="0.1" name="details[<%= i*2 %>][KELEMBAPAN]" placeholder="-"></td>
+                                <td><input type="number" step="0.1" name="details[<%= i*2 %>][KECEPATAN_ANGIN]" placeholder="-"></td>
+
+                                <!-- Spesies -->
+                                <td>
+                                    <select name="details[<%= i*2 %>][MBR_JENIS]">
+                                        <option value="subpictus">Subpictus</option>
+                                        <option value="sundaicus">Sundaicus</option>
+                                        <option value="lainnya">Lainnya</option>
+                                    </select>
+                                </td>
+                                <td><input type="number" name="details[<%= i*2 %>][MBR_JUMLAH]" placeholder="0"></td>
+                                <td class="bg-disabled"></td> <!-- MHD mati di jam ini -->
+                                <td class="bg-disabled"></td>
+                                
+                                <!-- Hidden Tipe -->
+                                <input type="hidden" name="details[<%= i*2 %>][TIPE]" value="UOD_UOL">
+                            </tr>
+
+                            <!-- ROW 2: Penangkapan 10 Menit (Resting - DD/KD) -->
+                            <tr>
+                                <td><input type="text" name="details[<%= (i*2)+1 %>][JAM_MULAI]" value="<%= strJam %>:41" readonly></td>
+                                <td><input type="text" name="details[<%= (i*2)+1 %>][JAM_SELESAI]" value="<%= strJam %>:50" readonly></td>
+                                
+                                <!-- Input UOD/UOL Mati (Gelap) -->
+                                <td class="bg-disabled"><input type="hidden" name="details[<%= (i*2)+1 %>][JUMLAH_UOD]" value="0"></td>
+                                <td class="bg-disabled"><input type="hidden" name="details[<%= (i*2)+1 %>][JUMLAH_UOL]" value="0"></td>
+
+                                <!-- Input DD/KD Aktif -->
+                                <td><input type="number" name="details[<%= (i*2)+1 %>][JUMLAH_DD]" placeholder="0" class="input-resting"></td>
+                                <td><input type="number" name="details[<%= (i*2)+1 %>][JUMLAH_KD]" placeholder="0" class="input-resting"></td>
+
+                                <!-- Lingkungan Kosong di row kedua (ikut row atas) -->
+                                <td></td><td></td><td></td>
+
+                                <!-- Spesies -->
+                                <td class="bg-disabled"></td>
+                                <td class="bg-disabled"></td>
+                                <td>
+                                    <select name="details[<%= (i*2)+1 %>][MHD_JENIS]">
+                                        <option value="subpictus">Subpictus</option>
+                                        <option value="sundaicus">Sundaicus</option>
+                                        <option value="lainnya">Lainnya</option>
+                                    </select>
+                                </td>
+                                <td><input type="number" name="details[<%= (i*2)+1 %>][MHD_JUMLAH]" placeholder="0"></td>
+
+                                <!-- Hidden Tipe -->
+                                <input type="hidden" name="details[<%= (i*2)+1 %>][TIPE]" value="DD_KD">
+                            </tr>
+                        <% 
+                            jamStart++;
+                        } %>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Checkbox Validasi -->
+            <div class="form-group checkbox-group" style="margin-top: 20px; display: flex; align-items: center; gap: 10px;">
+                <input type="checkbox" id="checkValid" style="width: 20px; height: 20px; cursor: pointer;">
+                <label for="checkValid" style="cursor: pointer; font-weight: bold;">
+                    Data yang saya input sudah valid dan benar.
+                </label>
+            </div>
+
+            <button type="submit" id="btnSimpan" class="btn-submit" disabled style="opacity: 0.5; margin-top: 20px; width: 100%;">
+                Simpan Data (MBS)
+            </button>
+        </form>
+    </div>
+</main>
+
+<script>
+    // Logic Checkbox
+    const checkBox = document.getElementById('checkValid');
+    const btnSimpan = document.getElementById('btnSimpan');
+
+    checkBox.addEventListener('change', function() {
+        if (this.checked) {
+            btnSimpan.disabled = false;
+            btnSimpan.style.opacity = '1';
+        } else {
+            btnSimpan.disabled = true;
+            btnSimpan.style.opacity = '0.5';
+        }
+    });
+
+    // Auto-fill logic (Optional): Bisa ditambahkan jika user ingin menekan Enter untuk pindah ke input bawahnya
+    const inputs = document.querySelectorAll('input[type="number"]');
+    inputs.forEach((input, index) => {
+        input.addEventListener('keydown', function(e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                const nextInput = inputs[index + 1];
+                if (nextInput) nextInput.focus();
+            }
+        });
+    });
+</script>
+
+<%- include('partials/footer') %>

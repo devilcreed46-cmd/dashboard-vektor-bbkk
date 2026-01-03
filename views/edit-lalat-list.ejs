@@ -1,0 +1,94 @@
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+
+    <h1>Pilih Data Lalat untuk Diedit</h1>
+
+    <!-- FILTER BOX -->
+    <div class="filter-box">
+        <form action="/edit/lalat" method="GET" class="filter-form">
+
+            <div class="filter-item">
+                <label for="start">Dari tanggal:</label>
+                <input type="date" id="start" name="start" value="<%= start || '' %>">
+            </div>
+
+            <div class="filter-item">
+                <label for="end">Sampai tanggal:</label>
+                <input type="date" id="end" name="end" value="<%= end || '' %>">
+            </div>
+
+            <button type="submit" class="btn-submit-filter">Filter</button>
+
+            <a href="/edit/lalat" class="btn-reset-filter">Reset</a>
+        </form>
+    </div>
+
+
+    <style>
+        .filter-form {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 10px 0;
+            margin-bottom: 10px;
+        }
+        .btn-reset {
+            padding: 8px 14px;
+            background: #777;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+
+    <!-- Tabel Data -->
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Tanggal</th>
+                <th>Wilker</th>
+                <th>Lokasi</th>
+                <th>Kepadatan (ekor)</th>
+                <th>Suhu (°C)</th>
+                <th>Kelembapan (%)</th>
+                <th>Kecepatan Angin (m/s)</th>
+                <th>Pencahayaan (Lux)</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% if (data.length === 0) { %>
+                <tr>
+                    <td colspan="9" style="text-align:center; padding:20px; font-weight:bold;">
+                        Tidak ada data pada rentang tanggal ini.
+                    </td>
+                </tr>
+            <% } %>
+
+            <% data.forEach(row => { %>
+                <tr>
+                    <td><%= row.tanggal %></td>
+                    <td><%= row.wilker %></td>
+                    <td><%= row.lokasi %></td>
+                    <td><%= row.kepadatan_ekor %></td>
+                    <td><%= row.suhu %></td>
+                    <td><%= row.kelembapan %></td>
+                    <td><%= row.kecepatan_angin %></td>
+                    <td><%= row.pencahayaan %></td>
+                    <td>
+                        <a href="/edit/lalat/<%= row.id %>" class="btn-edit">
+                            Edit
+                        </a>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+
+</main>
+
+<%- include('partials/footer') %>

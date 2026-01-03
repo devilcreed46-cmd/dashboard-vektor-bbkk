@@ -1,0 +1,111 @@
+<!-- views/input-tikus-pengawasan.ejs -->
+
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+    <header class="main-header">
+        <h1>Input Data Pengawasan Tikus</h1>
+        <a href="/input" class="btn-back">← Kembali ke Pilihan</a>
+    </header>
+
+    <div class="form-container">
+        <!-- Pastikan action sesuai dengan route di input.js -->
+        <form action="/input/tikus-pengawasan" method="POST" id="formTikus">
+            
+            <!-- Tanggal -->
+            <div class="form-group">
+                <label for="tanggal">Tanggal Pemasangan Trap <span style="color:red">*</span></label>
+                <input type="date" id="tanggal" name="tanggal" required>
+            </div>
+
+            <!-- Wilker (Fixed List) -->
+            <div class="form-group">
+                <label for="wilker">Wilayah Kerja (Wilker) <span style="color:red">*</span></label>
+                <select id="wilker" name="wilker" required>
+                    <option value="">-- Pilih Wilker --</option>
+                    <option value="JUANDA">JUANDA</option>
+                    <option value="PERAK">PERAK</option>
+                    <option value="GRESIK">GRESIK</option>
+                    <option value="KALIANGET">KALIANGET</option>
+                    <option value="DHOHO">DHOHO</option>
+                </select>
+            </div>
+
+            <!-- Lokasi -->
+            <div class="form-group">
+                <label for="lokasi_pemasangan_trap">Lokasi Pemasangan Trap <span style="color:red">*</span></label>
+                <input type="text" id="lokasi_pemasangan_trap" name="lokasi_pemasangan_trap" placeholder="Contoh: Gudang Kargo" required>
+            </div>
+
+            <!-- Jumlah Trap Dipasang (Integer) -->
+            <div class="form-group">
+                <label for="jumlah_pemasangan_trap">Jumlah Trap Dipasang (Unit) <span style="color:red">*</span></label>
+                <input type="number" id="jumlah_pemasangan_trap" name="jumlah_pemasangan_trap" 
+                       min="0" step="1" placeholder="Contoh: 300" required
+                       onkeypress="return event.charCode >= 48 && event.charCode <= 57">
+            </div>
+
+            <!-- Jumlah Trap Positif (Integer) -->
+            <div class="form-group">
+                <label for="jumlah_trap_terdapat_tikus">Jumlah Trap Positif (+) <span style="color:red">*</span></label>
+                <input type="number" id="jumlah_trap_terdapat_tikus" name="jumlah_trap_terdapat_tikus" 
+                       min="0" step="1" placeholder="Contoh: 5" required
+                       onkeypress="return event.charCode >= 48 && event.charCode <= 57">
+            </div>
+
+            <!-- Jenis Tikus -->
+            <div class="form-group">
+                <label for="jenis_tikus">Jenis Tikus Dominan <span style="color:red">*</span></label>
+                <select id="jenis_tikus" name="jenis_tikus" required>
+                    <option value="">-- Pilih Jenis --</option>
+                    <option value="Rattus tanezumi">Rattus tanezumi</option>
+                    <option value="Rattus norvegicus">Rattus norvegicus</option>
+                    <option value="Mus musculus">Mus musculus</option>
+                    <option value="Lainnya">Lainnya</option>
+                </select>
+            </div>
+
+            <!-- Jumlah Tikus Total (Integer) -->
+            <div class="form-group">
+                <label for="jumlah_tikus">Jumlah Total Tikus Tertangkap (Ekor) <span style="color:red">*</span></label>
+                <input type="number" id="jumlah_tikus" name="jumlah_tikus" 
+                       min="0" step="1" placeholder="Contoh: 7" required
+                       onkeypress="return event.charCode >= 48 && event.charCode <= 57">
+            </div>
+
+            <!-- Checkbox Validasi -->
+            <div class="form-group checkbox-group" style="margin-top: 20px; display: flex; align-items: center; gap: 10px;">
+                <input type="checkbox" id="checkValid" style="width: 20px; height: 20px; cursor: pointer;">
+                <label for="checkValid" style="cursor: pointer; font-weight: bold;">
+                    Data yang saya input sudah valid dan benar.
+                </label>
+            </div>
+
+            <!-- Tombol Submit -->
+            <button type="submit" id="btnSimpan" class="btn-submit" disabled style="opacity: 0.5; cursor: not-allowed;">
+                Simpan Data
+            </button>
+        </form>
+    </div>
+</main>
+
+<!-- SCRIPT VALIDASI CHECKBOX -->
+<script>
+    const checkBox = document.getElementById('checkValid');
+    const btnSimpan = document.getElementById('btnSimpan');
+
+    checkBox.addEventListener('change', function() {
+        if (this.checked) {
+            btnSimpan.disabled = false;
+            btnSimpan.style.opacity = '1';
+            btnSimpan.style.cursor = 'pointer';
+        } else {
+            btnSimpan.disabled = true;
+            btnSimpan.style.opacity = '0.5';
+            btnSimpan.style.cursor = 'not-allowed';
+        }
+    });
+</script>
+
+<%- include('partials/footer') %>

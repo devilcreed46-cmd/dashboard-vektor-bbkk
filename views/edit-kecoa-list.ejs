@@ -1,0 +1,81 @@
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+
+    <h1>Pilih Data Kecoa untuk Diedit</h1>
+
+    <!-- FORM FILTER TANGGAL -->
+    <div class="filter-box">
+        <form action="/edit/kecoa" method="GET" class="filter-form">
+
+            <div class="filter-item">
+                <label for="start">Dari tanggal:</label>
+                <input type="date" name="start" value="<%= start || '' %>">
+            </div>
+
+            <div class="filter-item">
+                <label for="end">Sampai tanggal:</label>
+                <input type="date" name="end" value="<%= end || '' %>">
+            </div>
+
+            <button type="submit" class="btn-submit-filter">Filter</button>
+
+            <a href="/edit/kecoa" class="btn-reset-filter">Reset</a>
+        </form>
+    </div>
+
+
+    <!-- TABLE DATA -->
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Tanggal</th>
+                <th>Wilker</th>
+                <th>Lokasi</th>
+                <th>Perangkap</th>
+                <th>Tertangkap</th>
+                <th>P. americana</th>
+                <th>P. branca</th>
+                <th>B. germanica</th>
+                <th>B. orientalis</th>
+                <th>Spesies Lain</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% if (data.length === 0) { %>
+                <tr>
+                    <td colspan="11" style="text-align:center; color:#999;">
+                        Tidak ada data ditemukan.
+                    </td>
+                </tr>
+            <% } %>
+
+            <% data.forEach(row => { %>
+                <tr>
+                    <td><%= row.TANGGAL %></td>
+                    <td><%= row.WILKER %></td>
+                    <td><%= row.LOKASI_PENGAMATAN %></td>
+                    <td><%= row.JUMLAH_PERANGKAP %></td>
+                    <td><%= row.JUMLAH_TERTANGKAP %></td>
+                    <td><%= row.P_AMERICANA %></td>
+                    <td><%= row.P_BRANCA %></td>
+                    <td><%= row.B_GERMANICA %></td>
+                    <td><%= row.B_ORIENTALIS %></td>
+                    <td><%= row.ANOTHER_SPECIES %></td>
+
+                    <td>
+                        <a href="/edit/kecoa/<%= row.id %>" class="btn-edit">
+                            Edit
+                        </a>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+
+</main>
+
+<%- include('partials/footer') %>

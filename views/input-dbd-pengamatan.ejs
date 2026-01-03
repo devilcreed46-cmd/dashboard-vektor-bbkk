@@ -1,0 +1,125 @@
+<!-- views/input-dbd-pengamatan.ejs -->
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+    <header class="main-header">
+        <h1>Input Pengamatan Jentik DBD</h1>
+        <a href="/input" class="btn-back">← Kembali</a>
+    </header>
+
+    <div class="form-container">
+        <form action="/input/dbd-pengamatan" method="POST" id="formDbd">
+            
+            <!-- Bulan (Diubah jadi Dropdown agar format seragam) -->
+            <div class="form-group">
+                <label for="BULAN">Bulan Pengamatan <span style="color:red">*</span></label>
+                <select id="BULAN" name="BULAN" required>
+                    <option value="">-- Pilih Bulan --</option>
+                    <option value="JANUARI">JANUARI</option>
+                    <option value="FEBRUARI">FEBRUARI</option>
+                    <option value="MARET">MARET</option>
+                    <option value="APRIL">APRIL</option>
+                    <option value="MEI">MEI</option>
+                    <option value="JUNI">JUNI</option>
+                    <option value="JULI">JULI</option>
+                    <option value="AGUSTUS">AGUSTUS</option>
+                    <option value="SEPTEMBER">SEPTEMBER</option>
+                    <option value="OKTOBER">OKTOBER</option>
+                    <option value="NOVEMBER">NOVEMBER</option>
+                    <option value="DESEMBER">DESEMBER</option>
+                </select>
+            </div>
+
+            <!-- Wilker (Dropdown Tetap) -->
+            <div class="form-group">
+                <label for="WILKER">Wilayah Kerja <span style="color:red">*</span></label>
+                <select id="WILKER" name="WILKER" required>
+                    <option value="">-- Pilih Wilker --</option>
+                    <option value="JUANDA">JUANDA</option>
+                    <option value="PERAK">PERAK</option>
+                    <option value="GRESIK">GRESIK</option>
+                    <option value="KALIANGET">KALIANGET</option>
+                    <option value="DHOHO">DHOHO</option>
+                </select>
+            </div>
+
+            <!-- Area -->
+            <div class="form-group">
+                <label for="AREA">Area <span style="color:red">*</span></label>
+                <select id="AREA" name="AREA" required>
+                    <option value="PERIMETER">PERIMETER</option>
+                    <option value="BUFFER">BUFFER</option>
+                </select>
+            </div>
+
+            <!-- Lokasi -->
+            <div class="form-group">
+                <label for="LOKASI">Lokasi Spesifik <span style="color:red">*</span></label>
+                <input type="text" id="LOKASI" name="LOKASI" placeholder="Contoh: Perumahan Dinas" required>
+            </div>
+
+            <!-- Data Angka (Integer / Bilangan Bulat) -->
+            <div class="form-group">
+                <label for="RUMAH_DIPERIKSA">Jumlah Rumah Diperiksa <span style="color:red">*</span></label>
+                <input type="number" id="RUMAH_DIPERIKSA" name="RUMAH_DIPERIKSA" 
+                       min="0" step="1" placeholder="0" required
+                       onkeypress="return event.charCode >= 48 && event.charCode <= 57">
+            </div>
+
+            <div class="form-group">
+                <label for="RUMAH_POSITIF">Jumlah Rumah Positif <span style="color:red">*</span></label>
+                <input type="number" id="RUMAH_POSITIF" name="RUMAH_POSITIF" 
+                       min="0" step="1" placeholder="0" required
+                       onkeypress="return event.charCode >= 48 && event.charCode <= 57">
+            </div>
+
+            <div class="form-group">
+                <label for="KONTAINER_DIPERIKSA">Jumlah Kontainer Diperiksa <span style="color:red">*</span></label>
+                <input type="number" id="KONTAINER_DIPERIKSA" name="KONTAINER_DIPERIKSA" 
+                       min="0" step="1" placeholder="0" required
+                       onkeypress="return event.charCode >= 48 && event.charCode <= 57">
+            </div>
+
+            <div class="form-group">
+                <label for="KONTAINER_POSITIF">Jumlah Kontainer Positif <span style="color:red">*</span></label>
+                <input type="number" id="KONTAINER_POSITIF" name="KONTAINER_POSITIF" 
+                       min="0" step="1" placeholder="0" required
+                       onkeypress="return event.charCode >= 48 && event.charCode <= 57">
+            </div>
+
+            <!-- Checkbox Validasi -->
+            <div class="form-group checkbox-group" style="margin-top: 20px; display: flex; align-items: center; gap: 10px;">
+                <input type="checkbox" id="checkValid" style="width: 20px; height: 20px; cursor: pointer;">
+                <label for="checkValid" style="cursor: pointer; font-weight: bold;">
+                    Data yang saya input sudah valid dan benar.
+                </label>
+            </div>
+
+            <!-- Tombol Submit -->
+            <button type="submit" id="btnSimpan" class="btn-submit" disabled style="opacity: 0.5; cursor: not-allowed;">
+                Simpan Data
+            </button>
+        </form>
+    </div>
+</main>
+
+<!-- SCRIPT VALIDASI CHECKBOX -->
+<script>
+    const checkBox = document.getElementById('checkValid');
+    const btnSimpan = document.getElementById('btnSimpan');
+
+    checkBox.addEventListener('change', function() {
+        if (this.checked) {
+            btnSimpan.disabled = false;
+            btnSimpan.style.opacity = '1';
+            btnSimpan.style.cursor = 'pointer';
+        } else {
+            btnSimpan.disabled = true;
+            btnSimpan.style.opacity = '0.5';
+            btnSimpan.style.cursor = 'not-allowed';
+        }
+    });
+</script>
+
+<%- include('partials/footer') %>

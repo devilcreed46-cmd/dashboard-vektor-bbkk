@@ -1,0 +1,64 @@
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+    <header class="main-header">
+        <h1>Pilih Jenis Data untuk Diedit</h1>
+        <p>Silakan pilih vektor yang ingin Anda edit datanya.</p>
+    </header>
+
+    <div class="data-grid">
+
+        <a href="/edit/lalat" class="input-card-link">
+            <div class="card">
+                <h4>Edit Data Lalat</h4>
+                <p>Lihat daftar survei lalat & edit datanya.</p>
+            </div>
+        </a>
+
+        <a href="/edit/kecoa" class="input-card-link">
+            <div class="card">
+                <h4>Edit Data Kecoa</h4>
+                <p>Lihat semua data survei kecoa.</p>
+            </div>
+        </a>
+
+        <a href="/edit/tikus-pengawasan" class="input-card-link">
+            <div class="card">
+                <h4>Edit Data Pengawasan Tikus</h4>
+                <p>Edit hasil pemasangan trap pengawasan tikus.</p>
+            </div>
+        </a>
+
+        <a href="/edit/tikus-kondisi" class="input-card-link">
+            <div class="card">
+                <h4>Edit Data Kondisi Lingkungan Tikus</h4>
+                <p>Edit hasil penilaian kondisi lingkungan.</p>
+            </div>
+        </a>
+
+        <a href="/edit/dbd-pengamatan" class="input-card-link">
+            <div class="card">
+                <h4>Edit Data Pengamatan Jentik DBD</h4>
+                <p>Edit data hasil survei jentik.</p>
+            </div>
+        </a>
+
+        <a href="/edit/dbd-pengendalian" class="input-card-link">
+            <div class="card">
+                <h4>Edit Data Fogging</h4>
+                <p>Edit kegiatan pengendalian (fogging).</p>
+            </div>
+        </a>
+
+        <a href="/edit/malaria" class="input-card-link">
+            <div class="card">
+                <h4>Edit Data Malaria</h4>
+                <p>Edit data survei nyamuk Anopheles.</p>
+            </div>
+        </a>
+
+    </div>
+</main>
+
+<%- include('partials/footer') %>
